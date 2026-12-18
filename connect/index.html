@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>留一盞茶的時間｜Aromarical 澱妍之間</title>
+  <meta name="description" content="欲理清心緒、尋一方清明，抑或懷抱新意、盼跨界相逢；甚至只是留下一點感想、一個好奇的小問題——皆歡迎來信，以茶相候。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand-mark" aria-label="Aromarical 澱妍之間首頁">
+        <div class="brand-en">AROMARICAL</div>
+        <div class="brand-zh">澱 妍 之 間</div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="主導覽">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/about/" class="nav-link">About</a>
+
+        <div class="nav-group">
+          <button type="button" class="nav-link">
+            <span>Curations 策展生活</span>
+            <span class="nav-caret">▾</span>
+          </button>
+          <div class="nav-dropdown">
+            <div class="nav-dropdown-panel">
+              <a href="/philosophy/" class="nav-dropdown-item">
+                道與哲思 <span class="nav-dropdown-sub">Philosophy &amp; Dao</span>
+              </a>
+              <a href="/aesthetics/" class="nav-dropdown-item">
+                生活美學 <span class="nav-dropdown-sub">Aesthetics of Living</span>
+              </a>
+              <a href="/explorations/" class="nav-dropdown-item">
+                探索&amp;挑戰 <span class="nav-dropdown-sub">Explorations</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <button type="button" class="nav-link">
+            <span>Practice 專業實踐</span>
+            <span class="nav-caret">▾</span>
+          </button>
+          <div class="nav-dropdown">
+            <div class="nav-dropdown-panel">
+              <a href="/cases/" class="nav-dropdown-item">
+                個案與研究 <span class="nav-dropdown-sub">Insights &amp; Research</span>
+              </a>
+              <a href="/sessions/" class="nav-dropdown-item">
+                陪伴與合作 <span class="nav-dropdown-sub">Sessions &amp; Collabs</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/connect/" class="nav-link active">Connect</a>
+      </nav>
+
+      <button id="mobileMenuBtn" type="button" class="mobile-toggle" aria-expanded="false" aria-controls="mobileMenu">
+        MENU
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="/">Home｜首頁</a>
+      <a href="/about/">About｜關於我</a>
+      <div class="mobile-menu-group">
+        <div class="mobile-menu-label">Curations 策展生活</div>
+        <a href="/philosophy/" class="mobile-menu-sub">— 道與哲思</a>
+        <a href="/aesthetics/" class="mobile-menu-sub">— 生活美學</a>
+        <a href="/explorations/" class="mobile-menu-sub">— 探索&amp;挑戰</a>
+      </div>
+      <div class="mobile-menu-group">
+        <div class="mobile-menu-label">Practice 專業實踐</div>
+        <a href="/cases/" class="mobile-menu-sub">— 個案與研究</a>
+        <a href="/sessions/" class="mobile-menu-sub">— 陪伴與合作</a>
+      </div>
+      <div class="mobile-menu-group">
+        <a href="/connect/" style="color: var(--tea);">Connect｜留一盞茶的時間</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+      <section class="main-section container-narrow">
+        <div class="page-header centered">
+          <p class="eyebrow">A Quiet Invitation</p>
+          <h1 class="page-title">留一盞茶的時間</h1>
+          <p class="page-lead" style="color: var(--ink-soft); margin-top: 18px;">
+            欲理清心緒、尋一方清明，抑或懷抱新意、盼跨界相逢；<br />
+            甚至只是留下一點感想、一個好奇的小問題——皆歡迎來信，以茶相候。
+          </p>
+        </div>
+
+        <div class="connect-form-box">
+          <form id="connectForm" data-endpoint="">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="visitorName">你的稱呼 *</label>
+                <input id="visitorName" name="name" type="text" required placeholder="例如：Chloe" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="visitorContact">聯絡方式（Email / IG）*</label>
+                <input id="visitorContact" name="contact" type="text" required placeholder="name@example.com" class="form-input" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="visitorTopic">這次來信是關於……</label>
+              <select id="visitorTopic" name="topic" class="form-select">
+                <option value="預約一對一深度對談／諮詢">預約一對一深度對談／諮詢（熟人引薦請於下方註明）</option>
+                <option value="跨界活動、空間或品牌合作洽談">跨界活動、空間或品牌合作洽談</option>
+                <option value="讀後感想、回應，或一個好奇的小問題">讀後感想、回應，或一個好奇的小問題</option>
+                <option value="純粹有緣路過，想留下一句問候">純粹有緣路過，想留下一句問候</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="visitorMessage">想和我說的話 *</label>
+              <textarea id="visitorMessage" name="message" rows="5" required placeholder="不必寫得太完整，無論是想法、感想、合作構思，或一個小問題，隨心寫下就好……" class="form-textarea"></textarea>
+            </div>
+
+            <div class="form-footer">
+              <p class="form-note">每一封來信我都會親自細讀，約 2–3 個工作天內靜心回覆。</p>
+              <button type="submit" class="btn btn-solid">寄出訊息</button>
+            </div>
+          </form>
+
+          <div id="formStatus" class="form-status">
+            <p class="serif-zh" style="font-size: 1.25rem; margin: 0 0 8px;">已收到你的心意</p>
+            <p class="card-desc">多謝你留下這段文字。我會靜心閱讀並盡快回覆你。</p>
+          </div>
+        </div>
+      </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">AROMARICAL</div>
+    <div class="footer-tagline">澱 妍 之 間 ｜ 順 道 而 為 ・ 清 明 與 溫 暖</div>
+    <div class="footer-copy">© 2026–2027 Aromarical · 澱妍之間主理人 Gigi Liu</div>
+  </footer>
+
+  <script src="/assets/site.js"></script>
+</body>
+</html>
