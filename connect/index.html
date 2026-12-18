@@ -100,7 +100,11 @@
         </div>
 
         <div class="connect-form-box">
-          <form id="connectForm" data-endpoint="">
+          <form id="connectForm" action="https://api.web3forms.com/submit" method="POST" data-endpoint="https://api.web3forms.com/submit">
+            <input type="hidden" name="access_key" value="dc1a498e-85ae-4d02-8e38-2c75a6b5a4b7" />
+            <input type="hidden" name="subject" value="Aromarical 澱妍之間｜收到來自「留一盞茶的時間」的新來信" />
+            <input type="hidden" name="from_name" value="Aromarical 澱妍之間" />
+            <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
             <div class="form-grid-2">
               <div class="form-group">
                 <label class="form-label" for="visitorName">你的稱呼 *</label>

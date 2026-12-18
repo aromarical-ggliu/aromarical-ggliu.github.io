@@ -59,7 +59,8 @@ document.addEventListener('DOMContentLoaded', () => {
             body: new FormData(form),
             headers: { Accept: 'application/json' },
           });
-          if (res.ok) {
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.success !== false) {
             form.style.display = 'none';
             statusBox.classList.add('show');
           } else {

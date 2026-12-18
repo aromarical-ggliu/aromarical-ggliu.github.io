@@ -4,8 +4,8 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const CONTENT_DIR = path.join(ROOT, 'content');
 
-// Optional Web3Forms / Formspree endpoint (leave empty until Gigi confirms her public receiving email/key)
-const FORM_ENDPOINT = '';
+const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+const WEB3FORMS_KEY = 'dc1a498e-85ae-4d02-8e38-2c75a6b5a4b7';
 
 function escapeHtml(str = '') {
   return String(str)
@@ -368,7 +368,7 @@ writePage(
   'about/index.html',
   layout({
     title: '關於我｜澱妍之間主理人 Gigi Liu',
-    description: '頭銜從來不是我衡量自己的方式；真正構成我的，是我經歷過什麼、學習過什麼，以及反覆思考過什麼。',
+    description: '想知道自己是不是真心喜歡一件事，要試著想像沒有人知道、沒有人看見時，你是否依然樂在其中。這座空間所承載的一切，便是我對這個問題的回答。',
     activeNav: 'about',
     content: `
       <section class="main-section container-narrow">
@@ -384,13 +384,16 @@ writePage(
 
           <div class="about-body">
             <p class="about-lead">
-              頭銜從來不是我衡量自己的方式；真正構成我的，是我經歷過什麼、學習過什麼，以及反覆思考過什麼。
+              曾不知在哪裡看過或聽過這樣一句話：想知道自己是不是真心喜歡一樣東西，要試著想像——如果這件事不會發佈出來給任何人看、沒有人知道你在做什麼，甚至沒有人能明白你在做什麼的時候，你是否依然樂在其中？
             </p>
             <p>
-              我是 Gigi Liu，澱妍之間的主理人。這些年走過的路——曾在真實而貼近人心的現場，見證過情緒與心智的脆弱與韌性；也花過漫長的時間，走進植物、氣味與身體訊號的細微對話裡；近來更坦然回到內心最純粹的熱愛，沉浸於中國哲學、命理時空與中文書法之中。
+              我想，眼前這座網上空間裡所承載的所有內容，便是我對這個問題的回答。
             </p>
             <p>
-              我相信「順道而為」，亦深信每個人的生命質地皆獨一無二。我從不帶著固定的「人生說明書」去框架別人——對不同的人，需要不同的方法、不同的溝通語言與呼吸節奏。這裡記錄著我的思考、實踐，與一次次跨出舒適圈的足跡；願它成為一扇安靜的緣份之窗，為偶然相遇的你，帶來一點幫助、一點溫暖、一點清明，與一點啟發。
+              如果在這個過程裡，能夠遇見志同道合的知音人與有緣人，固然是人生一大樂事；但親手記錄下那些只有自己最能感受的時刻——每一個觸動內心的瞬間、每一次靜靜的感動、每一個閃過的念頭，以及每一個勇敢的嘗試——於我而言，又何嘗不是一件屬於我的人生寶藏。
+            </p>
+            <p>
+              我是 Gigi Liu，澱妍之間的主理人。頭銜從來不是我衡量自己的方式；真正構成我的，是這些年走過的路、學習與思考過的一切——從真實貼近人心的情緒現場、植物與身體訊號的細微對話，到近年坦然回歸內心所愛的中國哲學、命理時空與中文書法。願這座慢慢生長的小空間，在安頓我自己的同時，亦能為偶然推門而入的你，帶來一點幫助、一點溫暖、一點清明，與一點啟發。
             </p>
           </div>
         </div>
@@ -725,7 +728,11 @@ writePage(
         </div>
 
         <div class="connect-form-box">
-          <form id="connectForm" data-endpoint="${escapeHtml(FORM_ENDPOINT)}">
+          <form id="connectForm" action="${escapeHtml(FORM_ENDPOINT)}" method="POST" data-endpoint="${escapeHtml(FORM_ENDPOINT)}">
+            <input type="hidden" name="access_key" value="${escapeHtml(WEB3FORMS_KEY)}" />
+            <input type="hidden" name="subject" value="Aromarical 澱妍之間｜收到來自「留一盞茶的時間」的新來信" />
+            <input type="hidden" name="from_name" value="Aromarical 澱妍之間" />
+            <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
             <div class="form-grid-2">
               <div class="form-group">
                 <label class="form-label" for="visitorName">你的稱呼 *</label>
