@@ -909,9 +909,10 @@ img {
   align-items: center;
   gap: 10px;
   font-size: 11px;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   color: var(--tea);
   margin-bottom: 10px;
+  white-space: nowrap;
 }
 
 .quote-meta.moss {
@@ -920,10 +921,11 @@ img {
 
 .quote-meta-en {
   font-family: var(--font-serif-en);
-  font-size: 11.5px;
-  letter-spacing: 0.22em;
+  font-size: 11px;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--driftwood);
+  white-space: nowrap;
 }
 
 .quote-body {
@@ -1274,6 +1276,8 @@ img {
   .aesthetics-grid,
   .horizon-grid { grid-template-columns: 1fr; }
   .quote-card { flex: 0 0 85%; min-width: 268px; max-width: none; height: 345px; padding: 22px 24px; }
+  .quote-meta { font-size: 10.5px; letter-spacing: 0.14em; }
+  .quote-meta-en { font-size: 10px; letter-spacing: 0.12em; }
   .feedback-arrow-group { display: none; }
   .offering-card,
   .connect-form-box,
