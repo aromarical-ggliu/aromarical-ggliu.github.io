@@ -265,7 +265,65 @@ const philosophyPosts = loadRoomPosts('philosophy');
 const aestheticsPosts = loadRoomPosts('aesthetics');
 const explorationsPosts = loadRoomPosts('explorations');
 const casesPosts = loadRoomPosts('cases');
-const feedbackList = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'feedback.json'), 'utf8'));
+const feedbackRaw = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'feedback.json'), 'utf8'));
+const feedbackQuotes = Array.isArray(feedbackRaw) ? feedbackRaw : (feedbackRaw.quotes || []);
+const feedbackImpressions = Array.isArray(feedbackRaw) ? [] : (feedbackRaw.impressions || []);
+
+function renderFeedbackSection({ lead = '沒有刻意的包裝與好評模板，只靜靜珍藏每一次對談與陪伴過後，對方自然留下的片言隻語。' } = {}) {
+  const impressionsBlock = feedbackImpressions.length
+    ? `
+      <div class="impressions-bar">
+        <div class="impressions-label">匿名問卷裡，最常被選中的對談感受</div>
+        <div class="impressions-tags">
+          ${feedbackImpressions.map((tag) => `<span class="imp-tag">${escapeHtml(tag)}</span>`).join('')}
+        </div>
+      </div>`
+    : '';
+
+  return `
+    <div class="feedback-section" data-feedback-slider>
+      <div class="section-head" style="margin-bottom: 18px;">
+        <div>
+          <p class="eyebrow">Voices from Conversations</p>
+          <h2 class="section-title">個案親自回饋</h2>
+        </div>
+        <p class="card-desc" style="max-width: 390px;">${escapeHtml(lead)}</p>
+      </div>
+
+      <div class="feedback-slider-head">
+        <div class="feedback-archive-meta">共收錄 ${feedbackQuotes.length} 則真實回饋 · 左右滑動或按箭咀翻閱</div>
+        <div class="feedback-arrow-group">
+          <button type="button" class="feedback-arrow-btn" data-slider-prev aria-label="上一則回饋">←</button>
+          <button type="button" class="feedback-arrow-btn" data-slider-next aria-label="下一則回饋">→</button>
+        </div>
+      </div>
+
+      <div class="feedback-track">
+        ${feedbackQuotes
+          .map(
+            (item) => `
+          <blockquote class="quote-card">
+            <div>
+              ${
+                item.tagZh
+                  ? `<div class="quote-meta${item.moss ? ' moss' : ''}">
+                      <span>${escapeHtml(item.tagZh)}</span>
+                      <span class="quote-meta-en">${escapeHtml(item.tagEn || '')}</span>
+                    </div>`
+                  : ''
+              }
+              <p class="quote-text">${escapeHtml(item.quote)}</p>
+            </div>
+            <footer class="quote-source">${escapeHtml(item.source)}</footer>
+          </blockquote>`
+          )
+          .join('\n')}
+      </div>
+      ${impressionsBlock}
+      <p class="feedback-footnote">* 以上回饋均節錄自真實對話與匿名問卷，已隱去所有姓名與個人處境細節。</p>
+    </div>
+  `;
+}
 
 // 1. HOME PAGE
 writePage(
@@ -620,21 +678,7 @@ writePage(
             .join('\n')}
         </div>
 
-        <div class="feedback-section">
-          <p class="eyebrow">Voices from Conversations</p>
-          <h2 class="section-title">個案親自回饋</h2>
-          <div class="feedback-grid">
-            ${feedbackList
-              .map(
-                (item) => `
-              <blockquote class="quote-card">
-                <p class="quote-text">${escapeHtml(item.quote)}</p>
-                <footer class="quote-source">${escapeHtml(item.source)}</footer>
-              </blockquote>`
-              )
-              .join('\n')}
-          </div>
-        </div>
+        ${renderFeedbackSection()}
 
         <div class="article-end" style="margin-top: 52px;">
           <p class="card-desc" style="font-size: 14px; color: var(--ink-soft);">想了解更多關於一對一深度對談與諮詢的方式，或討論跨界研究與活動合作？</p>
@@ -701,6 +745,8 @@ writePage(
             <a href="/connect/" class="btn btn-quiet">提出合作或諮詢預約 →</a>
           </div>
         </div>
+
+        ${renderFeedbackSection()}
 
         <p class="disclaimer">
           * 溫馨聲明｜Aromarical 提供之所有對談、芳療照護與東方哲思諮詢皆屬個人成長與身心整合支持，不構成任何醫學診斷、精神科臨床治療或專業醫療處方。如有急切醫療需要，請務必諮詢註冊西醫或相關專業醫療人員。

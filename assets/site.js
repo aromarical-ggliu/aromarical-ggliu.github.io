@@ -79,4 +79,18 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+  // Feedback horizontal slider arrows
+  document.querySelectorAll('[data-feedback-slider]').forEach((section) => {
+    const track = section.querySelector('.feedback-track');
+    const prevBtn = section.querySelector('[data-slider-prev]');
+    const nextBtn = section.querySelector('[data-slider-next]');
+    if (!track || !prevBtn || !nextBtn) return;
+    const step = () => Math.max(300, track.clientWidth * 0.48);
+    prevBtn.addEventListener('click', () => {
+      track.scrollBy({ left: -step(), behavior: 'smooth' });
+    });
+    nextBtn.addEventListener('click', () => {
+      track.scrollBy({ left: step(), behavior: 'smooth' });
+    });
+  });
 });
