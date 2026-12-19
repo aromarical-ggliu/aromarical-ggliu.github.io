@@ -723,7 +723,7 @@ writePage(
             </p>
             <div class="offering-meta-grid">
               <div><strong>適合對象</strong>重視自我成長、渴望清明視角與高品質對談的有緣人</div>
-              <div><strong>進行方式</strong>90–120 分鐘一對一深度對談（附課後專屬整理筆記）</div>
+              <div><strong>進行方式</strong>90–120 分鐘一對一深度對談（附專屬個人化記錄與諮詢計劃）</div>
               <div><strong>諮詢安排</strong>不公開標價，完成初步了解後，按個人需要提供專屬方案與費用詳情</div>
             </div>
           </div>
