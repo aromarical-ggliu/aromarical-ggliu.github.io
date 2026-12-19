@@ -441,7 +441,7 @@ img {
 }
 
 .photo-frame.tall {
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 2 / 3;
 }
 
 .photo-frame.landscape {

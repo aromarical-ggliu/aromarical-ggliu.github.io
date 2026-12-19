@@ -380,7 +380,7 @@ writePage(
 
         <div class="about-grid">
           <div class="photo-frame tall">
-            <img src="/assets/images/about-tea-hands.jpg" alt="午後陽光與粗陶茶壺靜影" />
+            <img src="/assets/images/about-gigi.jpg" alt="澱妍之間主理人 Gigi Liu 在窗邊靜心閱讀與筆記" />
           </div>
 
           <div class="about-body">
