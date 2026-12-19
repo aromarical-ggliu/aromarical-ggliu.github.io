@@ -303,17 +303,19 @@ function renderFeedbackSection({ lead = '沒有刻意的包裝與好評模板，
           .map(
             (item) => `
           <blockquote class="quote-card">
-            <div>
-              ${
-                item.tagZh
-                  ? `<div class="quote-meta${item.moss ? ' moss' : ''}">
-                      <span>${escapeHtml(item.tagZh)}</span>
-                      <span class="quote-meta-en">${escapeHtml(item.tagEn || '')}</span>
-                    </div>`
-                  : ''
-              }
-              <p class="quote-text">${escapeHtml(item.quote)}</p>
-              ${item.note ? `<p class="quote-note">${escapeHtml(item.note)}</p>` : ''}
+            ${
+              item.tagZh
+                ? `<div class="quote-meta${item.moss ? ' moss' : ''}">
+                    <span>${escapeHtml(item.tagZh)}</span>
+                    <span class="quote-meta-en">${escapeHtml(item.tagEn || '')}</span>
+                  </div>`
+                : ''
+            }
+            <div class="quote-body">
+              <div class="quote-body-inner">
+                <p class="quote-text">${escapeHtml(item.quote)}</p>
+                ${item.note ? `<p class="quote-note">${escapeHtml(item.note)}</p>` : ''}
+              </div>
             </div>
             <footer class="quote-source">${escapeHtml(item.source)}</footer>
           </blockquote>`
