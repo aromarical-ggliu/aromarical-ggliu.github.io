@@ -880,7 +880,7 @@ writePage(
             <p class="process-lead" style="margin: 0 auto 28px; max-width: 520px;">
               不必先替自己選好方案。輕鬆寫下你此刻面對的身體、情緒或生活狀況，我會親自回覆，陪你看看第一步該從哪裡開始。
             </p>
-            <a href="/connect/" class="btn btn-primary">留一盞茶的時間・先說說你的困擾 →</a>
+            <a href="/connect/" class="btn btn-solid">留一盞茶的時間・先說說你的困擾 →</a>
             <p class="disclaimer" style="max-width: 660px; margin: 28px auto 0;">
               * 溫馨聲明｜Aromarical 澱妍之間提供之所有對談、芳療調理與東方哲思諮詢皆屬個人成長與身心整合支持，不構成任何醫學診斷、精神科臨床治療或專業醫療處方。如有急切醫療需要，請務必諮詢註冊西醫或相關專業醫療人員。
             </p>
