@@ -313,6 +313,7 @@ function renderFeedbackSection({ lead = '沒有刻意的包裝與好評模板，
                   : ''
               }
               <p class="quote-text">${escapeHtml(item.quote)}</p>
+              ${item.note ? `<p class="quote-note">${escapeHtml(item.note)}</p>` : ''}
             </div>
             <footer class="quote-source">${escapeHtml(item.source)}</footer>
           </blockquote>`
