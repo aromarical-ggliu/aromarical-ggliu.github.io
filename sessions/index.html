@@ -21,7 +21,23 @@
 
       <nav class="desktop-nav" aria-label="主導覽">
         <a href="/" class="nav-link">Home</a>
-        <a href="/about/" class="nav-link">About</a>
+
+        <div class="nav-group">
+          <button type="button" class="nav-link">
+            <span>About</span>
+            <span class="nav-caret">▾</span>
+          </button>
+          <div class="nav-dropdown">
+            <div class="nav-dropdown-panel">
+              <a href="/about/" class="nav-dropdown-item">
+                關於我 <span class="nav-dropdown-sub">About the Curator</span>
+              </a>
+              <a href="/process/" class="nav-dropdown-item">
+                諮詢流程 <span class="nav-dropdown-sub">How We Work</span>
+              </a>
+            </div>
+          </div>
+        </div>
 
         <div class="nav-group">
           <button type="button" class="nav-link">
@@ -70,7 +86,11 @@
 
     <div id="mobileMenu" class="mobile-menu">
       <a href="/">Home｜首頁</a>
-      <a href="/about/">About｜關於我</a>
+      <div class="mobile-menu-group">
+        <div class="mobile-menu-label">About 關於</div>
+        <a href="/about/" class="mobile-menu-sub">— 關於我</a>
+        <a href="/process/" class="mobile-menu-sub">— 諮詢流程</a>
+      </div>
       <div class="mobile-menu-group">
         <div class="mobile-menu-label">Curations 策展生活</div>
         <a href="/philosophy/" class="mobile-menu-sub">— 道與哲思</a>
@@ -95,6 +115,9 @@
           <p class="eyebrow">Practice · Sessions &amp; Collaborations</p>
           <h1 class="page-title">陪伴與合作</h1>
           <p class="page-lead">我深信深度與個人化無法流水線複製。每一場對談、諮詢與合作，都建立在彼此尊重時間、心力與專業的前提之上。</p>
+          <div style="margin-top: 16px;">
+            <a href="/process/" class="text-link">第一次認識我們？先看看諮詢是如何進行的 →</a>
+          </div>
         </div>
 
         <div class="offering-stack">

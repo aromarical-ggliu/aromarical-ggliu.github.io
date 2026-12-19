@@ -93,4 +93,66 @@ document.addEventListener('DOMContentLoaded', () => {
       track.scrollBy({ left: step(), behavior: 'smooth' });
     });
   });
+
+  // Consultation Process scrollytelling walkthrough (/process/)
+  const processRoot = document.querySelector('[data-process-page]');
+  if (processRoot) {
+    const progressFill = document.getElementById('processProgressFill');
+    const spyLinks = processRoot.querySelectorAll('[data-process-spy]');
+    const sectionIds = ['s1', 's2', 's3', 's4', 's5'];
+
+    window.addEventListener('scroll', () => {
+      if (progressFill) {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        progressFill.style.width = (docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0) + '%';
+      }
+      let current = '';
+      sectionIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 220) current = id;
+      });
+      spyLinks.forEach((a) => a.classList.toggle('active', a.dataset.processSpy === current));
+    });
+
+    if ('IntersectionObserver' in window) {
+      const revealObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add('is-visible');
+          });
+        },
+        { threshold: 0.1 }
+      );
+      processRoot.querySelectorAll('.process-reveal').forEach((el) => revealObs.observe(el));
+    } else {
+      processRoot.querySelectorAll('.process-reveal').forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // Pathway selector tabs
+    const pathTabs = processRoot.querySelectorAll('[data-path-tab]');
+    const pathPanels = processRoot.querySelectorAll('[data-path-panel]');
+    pathTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.pathTab;
+        pathTabs.forEach((b) => b.classList.toggle('active', b === btn));
+        pathPanels.forEach((p) => {
+          p.hidden = p.dataset.pathPanel !== target;
+        });
+      });
+    });
+
+    // Dossier architecture tabs
+    const docTabs = processRoot.querySelectorAll('[data-doc-tab]');
+    const docPanels = processRoot.querySelectorAll('[data-doc-panel]');
+    docTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.docTab;
+        docTabs.forEach((b) => b.classList.toggle('active', b === btn));
+        docPanels.forEach((p) => {
+          p.hidden = p.dataset.docPanel !== target;
+        });
+      });
+    });
+  }
 });

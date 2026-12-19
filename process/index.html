@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>諮詢流程｜從一個困擾開始｜Aromarical 澱妍之間</title>
+  <meta name="description" content="不必先想好要哪種服務，一切從你此刻的一個困擾開始。了解 Aromarical 澱妍之間從初步了解、健康調查、Pre-Consultation、三條個人化路徑、Aroma Profiling 到輕跟進結案的完整節奏。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand-mark" aria-label="Aromarical 澱妍之間首頁">
+        <img src="/assets/images/aromarical-logo.png" alt="Aromarical" class="brand-logo" />
+        <div class="brand-zh">澱 妍 之 間</div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="主導覽">
+        <a href="/" class="nav-link">Home</a>
+
+        <div class="nav-group">
+          <button type="button" class="nav-link active">
+            <span>About</span>
+            <span class="nav-caret">▾</span>
+          </button>
+          <div class="nav-dropdown">
+            <div class="nav-dropdown-panel">
+              <a href="/about/" class="nav-dropdown-item">
+                關於我 <span class="nav-dropdown-sub">About the Curator</span>
+              </a>
+              <a href="/process/" class="nav-dropdown-item active">
+                諮詢流程 <span class="nav-dropdown-sub">How We Work</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <button type="button" class="nav-link">
+            <span>Curations 策展生活</span>
+            <span class="nav-caret">▾</span>
+          </button>
+          <div class="nav-dropdown">
+            <div class="nav-dropdown-panel">
+              <a href="/philosophy/" class="nav-dropdown-item">
+                道與哲思 <span class="nav-dropdown-sub">Philosophy &amp; Dao</span>
+              </a>
+              <a href="/aesthetics/" class="nav-dropdown-item">
+                生活美學 <span class="nav-dropdown-sub">Aesthetics of Living</span>
+              </a>
+              <a href="/explorations/" class="nav-dropdown-item">
+                探索&amp;挑戰 <span class="nav-dropdown-sub">Explorations</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <button type="button" class="nav-link">
+            <span>Practice 專業實踐</span>
+            <span class="nav-caret">▾</span>
+          </button>
+          <div class="nav-dropdown">
+            <div class="nav-dropdown-panel">
+              <a href="/cases/" class="nav-dropdown-item">
+                個案與研究 <span class="nav-dropdown-sub">Insights &amp; Research</span>
+              </a>
+              <a href="/sessions/" class="nav-dropdown-item">
+                陪伴與合作 <span class="nav-dropdown-sub">Sessions &amp; Collabs</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/connect/" class="nav-link">Connect</a>
+      </nav>
+
+      <button id="mobileMenuBtn" type="button" class="mobile-toggle" aria-expanded="false" aria-controls="mobileMenu">
+        MENU
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="/">Home｜首頁</a>
+      <div class="mobile-menu-group">
+        <div class="mobile-menu-label">About 關於</div>
+        <a href="/about/" class="mobile-menu-sub">— 關於我</a>
+        <a href="/process/" class="mobile-menu-sub">— 諮詢流程</a>
+      </div>
+      <div class="mobile-menu-group">
+        <div class="mobile-menu-label">Curations 策展生活</div>
+        <a href="/philosophy/" class="mobile-menu-sub">— 道與哲思</a>
+        <a href="/aesthetics/" class="mobile-menu-sub">— 生活美學</a>
+        <a href="/explorations/" class="mobile-menu-sub">— 探索&amp;挑戰</a>
+      </div>
+      <div class="mobile-menu-group">
+        <div class="mobile-menu-label">Practice 專業實踐</div>
+        <a href="/cases/" class="mobile-menu-sub">— 個案與研究</a>
+        <a href="/sessions/" class="mobile-menu-sub">— 陪伴與合作</a>
+      </div>
+      <div class="mobile-menu-group">
+        <a href="/connect/" style="color: var(--tea);">Connect｜留一盞茶的時間</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+      <div data-process-page>
+        <div class="process-progress-rail"><div class="process-progress-fill" id="processProgressFill"></div></div>
+
+        <div class="process-subnav">
+          <div class="process-subnav-inner">
+            <span class="eyebrow" style="margin: 0; font-size: 11px;">How We Work Together</span>
+            <div class="process-subnav-links">
+              <a href="#s1" data-process-spy="s1">01 初步了解</a>
+              <a href="#s2" data-process-spy="s2">02 評估與收費</a>
+              <a href="#s3" data-process-spy="s3">03 三條路徑</a>
+              <a href="#s4" data-process-spy="s4">04 療程計劃</a>
+              <a href="#s5" data-process-spy="s5">05 輕跟進</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- HERO -->
+        <section class="process-hero">
+          <div class="process-wrap">
+            <div class="process-hero-grid">
+              <div class="process-reveal is-visible">
+                <p class="eyebrow">How We Work Together</p>
+                <h1 class="hero-title">不必先想好要哪種服務，<br />從你此刻的一個困擾開始。</h1>
+                <p class="hero-desc" style="max-width: 490px; margin-bottom: 0;">
+                  無論是反覆睡不好的夜晚、總是不安分的身體訊號、說不清的情緒內耗，還是人生路口的迷惘，你只需要先告訴我發生了什麼。我會認真了解、判斷自己是否真的能幫上忙，再一起決定最適合你的下一步。
+                </p>
+                <div class="process-concern-pills">
+                  <span class="process-pill">身體與體質訊號</span>
+                  <span class="process-pill">睡眠與壓力緊繃</span>
+                  <span class="process-pill">情緒與思維內耗</span>
+                  <span class="process-pill">人生方向與抉擇</span>
+                </div>
+              </div>
+
+              <div class="photo-frame portrait process-reveal is-visible">
+                <img src="/assets/images/about-tea-hands.jpg" alt="靜心聆聽與身心整合空間" />
+                <div class="photo-caption">每一場陪伴，從認真聽懂你的第一個問題開始</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 01 -->
+        <section class="process-band soft" id="s1">
+          <div class="process-wrap process-reveal">
+            <p class="eyebrow">Stage 01 · First Conversation</p>
+            <div class="process-head">
+              <span class="process-num">01</span>
+              <h2 class="process-title">先聽懂你的困擾，才決定接不接案</h2>
+            </div>
+            <p class="process-lead">
+              你開口後，我們會先花一點時間確認問題的核心與界線。
+            </p>
+
+            <div class="process-s1-steps">
+              <div class="process-s1-card">
+                <div class="process-s1-tag">01 · 說出困擾</div>
+                <h3 class="process-card-title">輕鬆分享當下的狀態</h3>
+                <p class="process-card-desc">身體不適、情緒緊繃或人生卡關都可以，不需要整理得很完美才來找我。</p>
+              </div>
+              <div class="process-s1-card">
+                <div class="process-s1-tag">02 · 細緻了解</div>
+                <h3 class="process-card-title">慢慢看清背後的脈絡</h3>
+                <p class="process-card-desc">我會順著你的描述，溫和地多了解一些相關細節，讓彼此先看見困擾的輪廓。</p>
+              </div>
+              <div class="process-s1-card">
+                <div class="process-s1-tag">03 · 誠實把關</div>
+                <h3 class="process-card-title">確定幫得到才正式開始</h3>
+                <p class="process-card-desc">只有判斷自己確實能提供合適幫助，我才會提出接案並建議合身方向，否則會誠實告知。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 02 -->
+        <section class="process-band" id="s2">
+          <div class="process-wrap process-reveal">
+            <p class="eyebrow moss">Stage 02 · Assessment &amp; Alignment</p>
+            <div class="process-head">
+              <span class="process-num">02</span>
+              <h2 class="process-title">健康調查 × 深度 Pre-Consultation</h2>
+            </div>
+            <p class="process-lead">
+              決定正式展開後，我會先看清你的完整身心背景與安全禁忌，再與你對齊最實際的方案與收費。
+            </p>
+
+            <div class="process-s2-grid">
+              <div class="process-intake-box">
+                <div>
+                  <p class="eyebrow moss" style="margin-bottom: 8px;">Health Intake</p>
+                  <h3 class="process-card-title" style="font-size: 1.14rem;">填寫初步健康調查表</h3>
+                  <p class="process-card-desc" style="color: var(--ink-soft);">
+                    身體與情緒互相牽引，一份簡潔的前期調查能讓我先做好安全把關，並看見你日常狀態的全景。
+                  </p>
+                </div>
+                <div class="process-intake-tags">
+                  <div class="process-intake-row"><strong>安全與禁忌確認</strong>過敏史、長期用藥與身體特別狀況把關</div>
+                  <div class="process-intake-row"><strong>身心與日常作息</strong>睡眠、壓力來源、體質訊號與生活節奏</div>
+                  <div class="process-intake-row"><strong>氣味偏好與期待</strong>你偏愛的香調，以及最想看見的轉變</div>
+                </div>
+              </div>
+
+              <div class="process-precon-box">
+                <div>
+                  <p class="eyebrow" style="margin-bottom: 8px;">Pre-Consultation</p>
+                  <h3 class="process-card-title" style="font-size: 1.14rem;">深入延伸討論・對齊方案與收費</h3>
+                  <ul class="process-precon-list">
+                    <li>順著你的困擾與健康調查表延伸梳理，找出反覆出現的真正誘因與規律</li>
+                    <li>了解你的生活步調與執行習慣，確保之後的方案真的能輕鬆落地於日常，而不是紙上談兵</li>
+                    <li>一同敲定最適合你的專屬進行路徑，並在此階段清晰達成收費共識</li>
+                  </ul>
+                </div>
+                <div class="process-fee-box">
+                  <strong style="color: var(--ink); font-weight: 500;">關於收費｜</strong>
+                  澱妍之間不設一刀切公開標價，因為每個人的需要深度與周期都不同。所有費用與包含項目均會在 Pre-Consultation 階段清楚說明，雙方安心同意後才正式進入下一步。
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 03 -->
+        <section class="process-band soft" id="s3">
+          <div class="process-wrap process-reveal">
+            <p class="eyebrow">Stage 03 · Tailored Pathways</p>
+            <div class="process-head">
+              <span class="process-num">03</span>
+              <h2 class="process-title">按你的需要，走最適合的一條路</h2>
+            </div>
+            <p class="process-lead">
+              完成評估後，我不會把每個人都套進同一種服務——點選下方三條路徑，看看各自包含什麼。
+            </p>
+
+            <div class="process-path-tabs">
+              <button type="button" class="process-path-tab active" data-path-tab="aroma">
+                <span class="process-path-code">Pathway A · Online</span>
+                <span class="process-path-name">芳療初步介入</span>
+                <span class="process-path-short">線上完成，針對較明確的日常不適與放鬆需要</span>
+              </button>
+              <button type="button" class="process-path-tab" data-path-tab="longterm">
+                <span class="process-path-code">Pathway B · Holistic Care</span>
+                <span class="process-path-name">長期身心與體質調理</span>
+                <span class="process-path-short">適合需要時間沉澱的體質、荷爾蒙或長期困擾</span>
+              </button>
+              <button type="button" class="process-path-tab" data-path-tab="dialogue">
+                <span class="process-path-code">Pathway C · Signature 1-on-1</span>
+                <span class="process-path-name">一對一深度對談與整合</span>
+                <span class="process-path-short">適合情緒內耗、思維卡關與人生方向梳理</span>
+              </button>
+            </div>
+
+            <div class="process-path-detail">
+              <div data-path-panel="aroma">
+                <div class="process-path-grid">
+                  <div>
+                    <p class="eyebrow moss" style="margin-bottom: 6px;">Pathway A · Online</p>
+                    <h3 class="section-title" style="font-size: 1.32rem; margin-bottom: 12px;">芳療初步介入</h3>
+                    <p class="process-card-desc" style="font-size: 14.5px; color: var(--ink-soft); line-height: 2.02;">
+                      適合困擾相對明確的人——例如肩頸繃緊、壓力難眠或日常保養需要。無需面談，在線上完成評估後，直接以客製精油（按摩油、保養油或聞嗅配方）溫柔切入你的日常。
+                    </p>
+                  </div>
+                  <div class="process-include-box">
+                    <h4 class="process-include-head">包含項目</h4>
+                    <ul class="process-include-list">
+                      <li>線上 Pre-Consultation 評估</li>
+                      <li>專屬客製化精油調製</li>
+                      <li>線上交付「專屬芳療療程計劃」</li>
+                      <li>一次輕跟進回饋與微調評估</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div data-path-panel="longterm" hidden>
+                <div class="process-path-grid">
+                  <div>
+                    <p class="eyebrow" style="margin-bottom: 6px;">Pathway B · Holistic Care</p>
+                    <h3 class="section-title" style="font-size: 1.32rem; margin-bottom: 12px;">長期身心與體質調理</h3>
+                    <p class="process-card-desc" style="font-size: 14.5px; color: var(--ink-soft); line-height: 2.02;">
+                      適合需要時間慢慢沉澱的狀況——如體質調整、荷爾蒙週期、生髮保養或反覆出現的身心訊號。建議先約一次對談對齊分階段計劃，確保整個方案真正做得到、跟得久。
+                    </p>
+                  </div>
+                  <div class="process-include-box">
+                    <h4 class="process-include-head">包含項目</h4>
+                    <ul class="process-include-list">
+                      <li>建議安排一次對齊對談，確認日常落實節奏</li>
+                      <li>分階段「專屬芳療療程計劃」與客製精油配搭</li>
+                      <li>階段性輕跟進，按身體真實反應微調</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div data-path-panel="dialogue" hidden>
+                <div class="process-path-grid">
+                  <div>
+                    <p class="eyebrow" style="margin-bottom: 6px;">Pathway C · Signature 1-on-1</p>
+                    <h3 class="section-title" style="font-size: 1.32rem; margin-bottom: 12px;">一對一深度對談與身心整合</h3>
+                    <p class="process-card-desc" style="font-size: 14.5px; color: var(--ink-soft); line-height: 2.02;">
+                      特別適合涉及深層情緒、思維內耗或人生方向的時刻。按你的節奏量身展開 90–120 分鐘深度對談，並在實體面談時結合獨有的 Aroma Profiling 聞香覺察，讓頭腦與身體同時找到出口。
+                    </p>
+                  </div>
+                  <div class="process-include-box">
+                    <h4 class="process-include-head">包含項目</h4>
+                    <ul class="process-include-list">
+                      <li>90–120 分鐘高度個人化深度對談</li>
+                      <li><strong>Aroma Profiling 聞香評估（實體面談限定）</strong></li>
+                      <li>一次專屬客製化精油調製</li>
+                      <li>專屬個人化整理手記與療程計劃</li>
+                      <li>一次輕跟進回饋與微調評估</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="process-persp-strip">
+                  <div class="process-persp-item">
+                    <h4 class="process-persp-name">01｜理性思維與可視化覺察</h4>
+                    <p class="process-persp-text">把腦海打結的線索攤開看見結構，分辨真實渴望與外界標準。</p>
+                  </div>
+                  <div class="process-persp-item">
+                    <h4 class="process-persp-name">02｜東方命理與人生節奏</h4>
+                    <p class="process-persp-text">看清天生特質與當下時機，學會順勢而行而非硬撐消耗。</p>
+                  </div>
+                  <div class="process-persp-item">
+                    <h4 class="process-persp-name">03｜身心訊號與實證芳療</h4>
+                    <p class="process-persp-text">細讀身體與睡眠給出的提醒，把清明落實到每天的呼吸裡。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="process-modes-strip">
+              <div class="process-modes-label">所有對談形式均可自由選擇</div>
+              <div class="process-modes-pills">
+                <span class="process-mode-pill rec">實體面談（最推薦）</span>
+                <span class="process-mode-pill">Zoom 視像</span>
+                <span class="process-mode-pill">語音通話 Call</span>
+                <span class="process-mode-pill">線上文字 Online Messages</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 04 -->
+        <section class="process-band" id="s4">
+          <div class="process-wrap process-reveal">
+            <p class="eyebrow moss">Stage 04 · Personal Care Plan &amp; Notes</p>
+            <div class="process-head">
+              <span class="process-num">04</span>
+              <h2 class="process-title">離開時，帶走一份「專屬療程計劃與手記」</h2>
+            </div>
+            <p class="process-lead">
+              無論選擇哪一條路徑，你都會收到一份為你整理的專屬紀錄，把看見的脈絡與日常做法好好留存。點選下方分頁，預覽大致內容架構。
+            </p>
+
+            <div class="process-dossier-shell">
+              <div class="process-dossier-nav">
+                <div class="process-dossier-tabs">
+                  <button type="button" class="process-dossier-tab active" data-doc-tab="d1">一、核心分析與優先次序</button>
+                  <button type="button" class="process-dossier-tab" data-doc-tab="d2">二、Aroma Profiling 聞香筆記（實體限定）</button>
+                  <button type="button" class="process-dossier-tab" data-doc-tab="d3">三、專屬配方與日常微調</button>
+                </div>
+                <span class="process-dossier-stamp">內容架構示意</span>
+              </div>
+
+              <div class="process-dossier-page">
+                <div data-doc-panel="d1">
+                  <div class="process-d-cards">
+                    <div class="process-d-box">
+                      <div class="process-d-label">主訴與優先次序</div>
+                      <p class="process-d-text">分清此刻最需要先穩住的第一重心，與狀態平穩後再逐步處理的後續方向，不必一次過給自己太大壓力。</p>
+                    </div>
+                    <div class="process-d-box">
+                      <div class="process-d-label">誘因與規律拆解</div>
+                      <p class="process-d-text">從作息、壓力節奏與生活習慣切入，幫你看見為何不適總在特定時刻反覆出現。</p>
+                    </div>
+                  </div>
+                  <div class="process-d-highlight">
+                    讓你第一次用清晰的全局視角看懂自己——原來身體的訊號與心裡的疲憊，往往連著同一條線索。
+                  </div>
+                </div>
+
+                <div data-doc-panel="d2" hidden>
+                  <div class="process-prof-table">
+                    <div class="process-prof-row">
+                      <span class="process-prof-oil">柑橘調（例）</span>
+                      <span class="process-prof-react">呼吸放慢、主動再深吸</span>
+                      <span class="process-prof-mean">偏好輕盈釋放，適合作為日間過渡安撫</span>
+                    </div>
+                    <div class="process-prof-row">
+                      <span class="process-prof-oil">木質調（例）</span>
+                      <span class="process-prof-react">肩膊下沉、眉心舒展</span>
+                      <span class="process-prof-mean">身體接得住沉穩感，適合睡前定心基底</span>
+                    </div>
+                    <div class="process-prof-row">
+                      <span class="process-prof-oil">濃郁花香（例）</span>
+                      <span class="process-prof-react">輕微皺眉、把試香紙拿遠</span>
+                      <span class="process-prof-mean">現階段未準備好過度打開，配方先溫柔避開</span>
+                    </div>
+                  </div>
+                  <div class="process-d-highlight">
+                    不靠猜測或死背功效，讓你的身體與神經系統在實體聞香時親自選出真正接得住的配方。
+                  </div>
+                </div>
+
+                <div data-doc-panel="d3" hidden>
+                  <div class="process-d-cards">
+                    <div class="process-d-box">
+                      <div class="process-d-label">專屬配方與清晰用法</div>
+                      <p class="process-d-text">列明每一款客製油的使用時機（睡前、夜間醒來或壓力瞬間）與建議塗抹位置，簡單好跟。</p>
+                    </div>
+                    <div class="process-d-box">
+                      <div class="process-d-label">做得到的日常微調</div>
+                      <p class="process-d-text">配搭 2–3 個貼近你生活節奏的小習慣與下次輕跟進檢視重點，讓照顧真正融入日常。</p>
+                    </div>
+                  </div>
+                  <div class="process-d-highlight">
+                    每一份手記皆按你的個人喜好習慣度身定製，確保離開後依然有踏實的指引可以依循，可以了解脈絡並參與到整個過程中。
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 05 -->
+        <section class="process-band soft" id="s5">
+          <div class="process-wrap process-reveal">
+            <p class="eyebrow">Stage 05 · Gentle Follow-up</p>
+            <div class="process-head">
+              <span class="process-num">05</span>
+              <h2 class="process-title">所有方案均包含・一次輕跟進或安心結案</h2>
+            </div>
+
+            <div class="process-fu-grid">
+              <div class="process-fu-card accent">
+                <p class="eyebrow moss" style="margin-bottom: 6px;">Refinement</p>
+                <h3 class="process-card-title" style="font-size: 1.1rem;">聆聽回饋・按需要微調</h3>
+                <p class="process-card-desc" style="font-size: 14px; color: var(--ink-soft); line-height: 1.95;">
+                  讓你在真實生活裡使用一段時間後，聽聽你的身體與情緒反應，確認配方濃度、氣味或日常步驟需不需要微調。
+                </p>
+              </div>
+
+              <div class="process-fu-card close">
+                <p class="eyebrow" style="margin-bottom: 6px;">Case Close</p>
+                <h3 class="process-card-title" style="font-size: 1.1rem;">改善解決・便圓滿結案</h3>
+                <p class="process-card-desc" style="font-size: 14px; color: var(--ink-soft); line-height: 1.95;">
+                  好的陪伴不是讓你產生依賴，而是陪你找回自己照顧自己的底氣。當狀態已穩定清晰，我們便安心結案。
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLOSING INVITATION -->
+        <section class="process-closing">
+          <div class="process-wrap process-reveal">
+            <p class="eyebrow">A Quiet Invitation</p>
+            <h2 class="process-title" style="margin-bottom: 12px;">想先聊聊嗎？</h2>
+            <p class="process-lead" style="margin: 0 auto 28px; max-width: 520px;">
+              不必先替自己選好方案。輕鬆寫下你此刻面對的身體、情緒或生活狀況，我會親自回覆，陪你看看第一步該從哪裡開始。
+            </p>
+            <a href="/connect/" class="btn btn-primary">留一盞茶的時間・先說說你的困擾 →</a>
+            <p class="disclaimer" style="max-width: 660px; margin: 28px auto 0;">
+              * 溫馨聲明｜Aromarical 澱妍之間提供之所有對談、芳療調理與東方哲思諮詢皆屬個人成長與身心整合支持，不構成任何醫學診斷、精神科臨床治療或專業醫療處方。如有急切醫療需要，請務必諮詢註冊西醫或相關專業醫療人員。
+            </p>
+          </div>
+        </section>
+      </div>
+    
+  </main>
+
+  <footer class="site-footer">
+    <img src="/assets/images/aromarical-logo.png" alt="Aromarical" class="footer-logo" />
+    <div class="footer-tagline">澱 妍 之 間 ｜ 順 道 而 為 ・ 清 明 與 溫 暖</div>
+    <div class="footer-copy">© 2026–2027 Aromarical · 澱妍之間主理人 Gigi Liu</div>
+  </footer>
+
+  <script src="/assets/site.js"></script>
+</body>
+</html>

@@ -21,7 +21,23 @@
 
       <nav class="desktop-nav" aria-label="主導覽">
         <a href="/" class="nav-link active">Home</a>
-        <a href="/about/" class="nav-link">About</a>
+
+        <div class="nav-group">
+          <button type="button" class="nav-link">
+            <span>About</span>
+            <span class="nav-caret">▾</span>
+          </button>
+          <div class="nav-dropdown">
+            <div class="nav-dropdown-panel">
+              <a href="/about/" class="nav-dropdown-item">
+                關於我 <span class="nav-dropdown-sub">About the Curator</span>
+              </a>
+              <a href="/process/" class="nav-dropdown-item">
+                諮詢流程 <span class="nav-dropdown-sub">How We Work</span>
+              </a>
+            </div>
+          </div>
+        </div>
 
         <div class="nav-group">
           <button type="button" class="nav-link">
@@ -70,7 +86,11 @@
 
     <div id="mobileMenu" class="mobile-menu">
       <a href="/">Home｜首頁</a>
-      <a href="/about/">About｜關於我</a>
+      <div class="mobile-menu-group">
+        <div class="mobile-menu-label">About 關於</div>
+        <a href="/about/" class="mobile-menu-sub">— 關於我</a>
+        <a href="/process/" class="mobile-menu-sub">— 諮詢流程</a>
+      </div>
       <div class="mobile-menu-group">
         <div class="mobile-menu-label">Curations 策展生活</div>
         <a href="/philosophy/" class="mobile-menu-sub">— 道與哲思</a>
