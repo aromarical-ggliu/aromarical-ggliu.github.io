@@ -160,7 +160,7 @@ img {
   max-width: var(--max-w);
   margin: 0 auto;
   padding: 0 24px;
-  height: 92px;
+  height: 98px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -173,7 +173,7 @@ img {
 }
 
 .brand-logo {
-  height: 48px;
+  height: 55px;
   width: auto;
   display: block;
   opacity: 0.94;
@@ -1096,8 +1096,8 @@ img {
 
 /* Responsive */
 @media (max-width: 860px) {
-  .header-inner { height: 80px; }
-  .brand-logo { height: 40px; }
+  .header-inner { height: 86px; }
+  .brand-logo { height: 45px; }
   .desktop-nav { display: none; }
   .mobile-toggle { display: inline-block; }
   .hero-grid { grid-template-columns: 1fr; gap: 36px; padding-bottom: 56px; }
