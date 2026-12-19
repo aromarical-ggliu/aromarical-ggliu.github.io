@@ -700,7 +700,7 @@ writePage(
   'sessions/index.html',
   layout({
     title: '陪伴與合作',
-    description: '一對一深度對談與人生定向、身心芳療整合諮詢，以及跨界美學與身心沙龍合作。不公開標價，採預約及熟人引薦制。',
+    description: '一對一深度對談與人生定向、身心芳療整合諮詢，以及跨界交流與合作。不公開標價，採預約及熟人引薦制。',
     activeNav: 'practice',
     activeSub: 'sessions',
     content: `
@@ -741,7 +741,7 @@ writePage(
 
           <div class="offering-card">
             <p class="eyebrow">03 · Bespoke Collaborations</p>
-            <h2 class="section-title" style="margin-bottom: 16px;">跨界美學與身心沙龍合作</h2>
+            <h2 class="section-title" style="margin-bottom: 16px;">跨界交流與合作</h2>
             <p style="color: var(--ink-soft); font-size: 14.5px; line-height: 2.05; margin: 0 0 24px;">
               敞開迎接一切志同道合而有趣的新可能。無論來自哪個領域或界別，只要你有任何新想法、新念頭，或是想共同策劃一場深度體驗與交流活動，都很歡迎坐下來慢慢聊，一起看看能碰撞出怎樣意想不到的火花。
             </p>
