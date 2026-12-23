@@ -103,12 +103,17 @@ function loadRoomPosts(roomName) {
     const raw = fs.readFileSync(path.join(dir, file), 'utf8');
     const { meta, body } = parseFrontmatter(raw);
     const slug = meta.slug || file.replace(/\.md$/, '');
+    const featurePath = path.join(dir, file.replace(/\.md$/, '.feature.json'));
+    const feature = fs.existsSync(featurePath)
+      ? JSON.parse(fs.readFileSync(featurePath, 'utf8'))
+      : null;
     return {
       ...meta,
       slug,
       room: roomName,
       url: `/${roomName}/${slug}/`,
       html: renderMarkdown(body),
+      feature,
     };
   });
 }
@@ -250,6 +255,83 @@ function layout({ title, description, activeNav, activeSub = '', fullBleed = fal
 `;
 }
 
+function renderArtistFeature(f) {
+  if (!f) return '';
+  const imgs = (f.images || [])
+    .map(
+      (img) => `
+      <figure class="artist-mat">
+        <div class="artist-mat-frame">
+          <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt || '')}" loading="lazy" />
+        </div>
+        ${img.caption ? `<figcaption class="artist-mat-caption">${escapeHtml(img.caption)}</figcaption>` : ''}
+      </figure>`
+    )
+    .join('\n');
+
+  const statements = (f.statementParagraphs || [])
+    .map((p) => `<p>${escapeHtml(p)}</p>`)
+    .join('\n');
+
+  const igUrl = f.instagramUrl || '';
+  const igHandle = f.instagramHandle || '';
+
+  return `
+    <section class="artist-feature">
+      <p class="eyebrow">${escapeHtml(f.eyebrow || 'Artist Feature & Gratitude')}</p>
+      <h2 class="artist-feature-heading">${escapeHtml(f.heading || '')}</h2>
+      ${f.intro ? `<p class="artist-feature-intro">${escapeHtml(f.intro)}</p>` : ''}
+
+      <div class="artist-exhibition-box">
+        <div class="artist-gallery${(f.images || []).length === 1 ? ' single' : ''}">
+          ${imgs}
+        </div>
+
+        <div class="artist-placard">
+          <div class="artist-placard-top">
+            <h3 class="artist-work-title">${escapeHtml(f.workTitle || '')}</h3>
+            ${f.workSpecs ? `<span class="artist-work-specs">${escapeHtml(f.workSpecs)}</span>` : ''}
+          </div>
+          ${f.mountingNote ? `<p class="artist-mounting-note">${escapeHtml(f.mountingNote)}</p>` : ''}
+
+          ${
+            statements
+              ? `
+            <div class="artist-statement-box">
+              <p class="artist-statement-label">${escapeHtml(f.statementLabel || 'ARTIST STATEMENT · 藝術家自述')}</p>
+              <div class="artist-statement-text">
+                ${statements}
+              </div>
+            </div>`
+              : ''
+          }
+
+          <div class="artist-credit-row">
+            <div class="artist-credit-name">
+              藝術家與啟蒙老師｜<strong>${escapeHtml(f.artistName || '')}</strong>
+              ${
+                igUrl && igHandle
+                  ? ` <a href="${escapeHtml(igUrl)}" target="_blank" rel="noopener noreferrer" class="artist-handle-link">${escapeHtml(igHandle)}</a>`
+                  : ''
+              }
+            </div>
+            ${
+              igUrl
+                ? `<a href="${escapeHtml(igUrl)}" target="_blank" rel="noopener noreferrer" class="artist-ig-btn">
+                    <span>前往老師 Instagram 欣賞更多作品 · ${escapeHtml(igHandle)}</span>
+                    <span>→</span>
+                  </a>`
+                : ''
+            }
+          </div>
+
+          ${f.copyrightNote ? `<p class="artist-copyright">${escapeHtml(f.copyrightNote)}</p>` : ''}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
 function renderArticlePage(post, roomMeta) {
   const imgBlock = post.image
     ? `<div class="article-hero-img"><img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" /></div>`
@@ -271,6 +353,7 @@ function renderArticlePage(post, roomMeta) {
         <div class="article-prose">
           ${post.html}
         </div>
+        ${renderArtistFeature(post.feature)}
         <div class="article-end">
           <a href="/${roomMeta.key}/" class="text-link">← 瀏覽更多「${escapeHtml(roomMeta.label)}」</a>
           <a href="/connect/" class="btn btn-quiet">留一盞茶的時間・交流感想</a>
@@ -487,7 +570,7 @@ writePage(
           <div class="timeline-list">
             <div>
               <div class="timeline-label">根基｜臨床與身心覺察</div>
-              <p class="timeline-text">在真實面對情緒與人類行為的歷程裡，學會聽懂語言背後的緊繃與求救，建立安全而無評斷的承托力。同時透過對人生與世界的觀察、嘗試、鑽研與思考，逐步整理出一本「人生使用說明書」——看懂人生的遊戲規則，才能真正活好她。</p>
+              <p class="timeline-text">在真實面對情緒與人類行為的歷程裡，學會聽懂語言背後的緊繃與求救，建立安全而無評斷的承托力。同時透過對人生與世界的觀察、嘗試、鑽研與思考，逐步整理出一篇篇「人生使用說明書」——看懂人生的遊戲規則，才能真正活好她。</p>
             </div>
             <div>
               <div class="timeline-label">沉澱｜芳療實踐 × 東方哲思</div>

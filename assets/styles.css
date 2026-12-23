@@ -1862,6 +1862,205 @@ img {
   text-align: center;
 }
 
+/* Artist Feature Exhibition Block (Articles) */
+.artist-feature {
+  margin-top: 62px;
+  padding-top: 46px;
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.artist-feature-heading {
+  font-family: var(--font-serif-zh);
+  font-weight: 300;
+  font-size: 1.46rem;
+  letter-spacing: 0.12em;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+
+.artist-feature-intro {
+  font-size: 14px;
+  color: var(--driftwood);
+  margin: 0 0 26px;
+  line-height: 1.95;
+}
+
+.artist-exhibition-box {
+  background: rgba(239, 236, 228, 0.78);
+  border: 1px solid var(--hairline);
+  padding: 32px;
+}
+
+.artist-gallery {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.artist-gallery.single {
+  grid-template-columns: 1fr;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.artist-mat {
+  margin: 0;
+  background: #FAF8F4;
+  border: 1px solid rgba(43, 41, 38, 0.14);
+  padding: 15px;
+  box-shadow: 0 12px 30px rgba(43, 41, 38, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.artist-mat-frame {
+  background: #080808;
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.artist-mat-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.artist-mat-caption {
+  margin-top: 10px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--driftwood);
+  text-align: center;
+}
+
+.artist-placard {
+  margin-top: 30px;
+  padding-top: 26px;
+  border-top: 1px solid var(--hairline);
+}
+
+.artist-placard-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.artist-work-title {
+  font-family: var(--font-serif-zh);
+  font-weight: 400;
+  font-size: 1.38rem;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.artist-work-specs {
+  font-family: var(--font-serif-en);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: var(--tea);
+}
+
+.artist-mounting-note {
+  font-size: 12.5px;
+  color: var(--moss);
+  letter-spacing: 0.08em;
+  margin: -6px 0 20px;
+}
+
+.artist-statement-box {
+  background: #FAF8F4;
+  border: 1px solid var(--hairline);
+  border-left: 2px solid var(--tea);
+  padding: 24px 26px;
+  margin-bottom: 24px;
+}
+
+.artist-statement-label {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--tea);
+  margin: 0 0 14px;
+}
+
+.artist-statement-text p {
+  font-family: var(--font-serif-zh);
+  font-weight: 300;
+  font-size: 14.5px;
+  line-height: 2.12;
+  color: var(--ink);
+  margin: 0 0 15px;
+  letter-spacing: 0.03em;
+}
+
+.artist-statement-text p:last-child {
+  margin-bottom: 0;
+}
+
+.artist-credit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+}
+
+.artist-credit-name {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+}
+
+.artist-credit-name strong {
+  font-family: var(--font-serif-zh);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.artist-handle-link {
+  color: var(--tea);
+  border-bottom: 1px solid rgba(141, 113, 89, 0.45);
+  margin-left: 6px;
+  padding-bottom: 1px;
+}
+
+.artist-ig-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  padding: 12px 22px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  background: var(--washi);
+  transition: all 0.22s ease;
+}
+
+.artist-ig-btn:hover {
+  background: var(--ink);
+  color: var(--washi);
+}
+
+.artist-copyright {
+  margin: 16px 0 0;
+  font-size: 11.5px;
+  letter-spacing: 0.07em;
+  color: var(--driftwood);
+  line-height: 1.75;
+}
+
 /* Responsive */
 @media (max-width: 860px) {
   .header-inner { height: 86px; }
@@ -1908,4 +2107,8 @@ img {
   .process-dossier-page,
   .process-fu-card { padding: 22px 20px; }
   .process-dossier-shell { padding: 14px; }
+  .artist-exhibition-box { padding: 20px 16px; }
+  .artist-gallery { grid-template-columns: 1fr; gap: 16px; }
+  .artist-statement-box { padding: 20px 18px; }
+  .artist-ig-btn { width: 100%; }
 }
