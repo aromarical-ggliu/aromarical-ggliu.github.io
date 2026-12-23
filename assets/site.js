@@ -155,4 +155,91 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  // Evidence-Based Aromatherapy Overview (/aromatherapy-overview/)
+  const aromaRoot = document.querySelector('[data-aroma-page]');
+  if (aromaRoot) {
+    const progressFill = document.getElementById('aromaProgressFill');
+    const spyLinks = aromaRoot.querySelectorAll('[data-aroma-spy]');
+    const sectionIds = ['pathways', 'realms', 'individualized', 'boundaries', 'series'];
+
+    const updateScroll = () => {
+      if (progressFill) {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        progressFill.style.width = (docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0) + '%';
+      }
+      let current = '';
+      sectionIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 220) current = id;
+      });
+      spyLinks.forEach((a) => a.classList.toggle('active', a.dataset.aromaSpy === current));
+    };
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    updateScroll();
+
+    if ('IntersectionObserver' in window) {
+      const revealObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      aromaRoot.querySelectorAll('.aroma-reveal').forEach((el) => {
+        if (!el.classList.contains('is-visible')) revealObs.observe(el);
+      });
+    } else {
+      aromaRoot.querySelectorAll('.aroma-reveal').forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // Pathway switcher
+    const pathBtns = aromaRoot.querySelectorAll('[data-aroma-pathway]');
+    const pathPanels = aromaRoot.querySelectorAll('[data-aroma-pathway-panel]');
+    pathBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.aromaPathway;
+        pathBtns.forEach((b) => {
+          const isAct = b === btn;
+          b.classList.toggle('active', isAct);
+          b.setAttribute('aria-selected', String(isAct));
+        });
+        pathPanels.forEach((p) => {
+          p.classList.toggle('active', p.dataset.aromaPathwayPanel === target);
+        });
+      });
+    });
+
+    // Clinical evidence drawer
+    const drawer = aromaRoot.querySelector('[data-evidence-drawer]');
+    const drawerBtn = aromaRoot.querySelector('[data-evidence-toggle]');
+    if (drawer && drawerBtn) {
+      drawerBtn.addEventListener('click', () => {
+        const isOpen = drawer.classList.toggle('open');
+        drawerBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+
+    // Six realms tabs
+    const realmTabs = aromaRoot.querySelectorAll('[data-aroma-realm]');
+    const realmPanels = aromaRoot.querySelectorAll('[data-aroma-realm-panel]');
+    realmTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.aromaRealm;
+        realmTabs.forEach((t) => {
+          const isAct = t === tab;
+          t.classList.toggle('active', isAct);
+          t.setAttribute('aria-selected', String(isAct));
+        });
+        realmPanels.forEach((p) => {
+          p.classList.toggle('active', p.dataset.aromaRealmPanel === key);
+        });
+      });
+    });
+  }
 });
