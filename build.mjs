@@ -163,11 +163,11 @@ function layout({ title, description, activeNav, activeSub = '', fullBleed = fal
               <a href="/about/" class="nav-dropdown-item${subActive('about')}">
                 關於我 <span class="nav-dropdown-sub">About the Curator</span>
               </a>
-              <a href="/process/" class="nav-dropdown-item${subActive('process')}">
-                諮詢流程 <span class="nav-dropdown-sub">How We Work</span>
-              </a>
               <a href="/aromatherapy-overview/" class="nav-dropdown-item${subActive('aromatherapy-overview')}">
                 芳療能做什麼 <span class="nav-dropdown-sub">What It Supports</span>
+              </a>
+              <a href="/process/" class="nav-dropdown-item${subActive('process')}">
+                諮詢流程 <span class="nav-dropdown-sub">How We Work</span>
               </a>
             </div>
           </div>
@@ -223,8 +223,8 @@ function layout({ title, description, activeNav, activeSub = '', fullBleed = fal
       <div class="mobile-menu-group">
         <div class="mobile-menu-label">About 關於</div>
         <a href="/about/" class="mobile-menu-sub">— 關於我</a>
-        <a href="/process/" class="mobile-menu-sub">— 諮詢流程</a>
         <a href="/aromatherapy-overview/" class="mobile-menu-sub">— 芳療能做什麼</a>
+        <a href="/process/" class="mobile-menu-sub">— 諮詢流程</a>
       </div>
       <div class="mobile-menu-group">
         <div class="mobile-menu-label">Curations 策展生活</div>
