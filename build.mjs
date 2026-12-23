@@ -415,7 +415,7 @@ writePage(
               <div>
                 <div class="card-meta"><span>ROOM 03</span><span class="serif-en">EXPLORATIONS</span></div>
                 <h3 class="card-title">探索&amp;挑戰</h3>
-                <p class="card-desc">不自我設限的探索。深信人生真正的目的在於體驗，感受每一次新鮮感、回憶與細微感通，活出屬於自己的精彩。</p>
+                <p class="card-desc">不自我設限的探索。深信人生真正的目的在於體驗，感受每一次新鮮感、回憶與細微感動，活出屬於自己的精彩。</p>
               </div>
               <div class="card-action">進入展廳 →</div>
             </a>
@@ -482,8 +482,8 @@ writePage(
         </div>
 
         <div class="timeline-wrap">
-          <p class="eyebrow">Organic Evolution</p>
-          <h2 class="section-title">慢生長的軌跡</h2>
+          <p class="eyebrow">From Stillness to Bloom</p>
+          <h2 class="section-title">從沉澱到綻放</h2>
           <div class="timeline-list">
             <div>
               <div class="timeline-label">根基｜臨床與身心覺察</div>
