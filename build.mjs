@@ -167,7 +167,7 @@ function layout({ title, description, activeNav, activeSub = '', fullBleed = fal
                 諮詢流程 <span class="nav-dropdown-sub">How We Work</span>
               </a>
               <a href="/aromatherapy-overview/" class="nav-dropdown-item${subActive('aromatherapy-overview')}">
-                實證芳療總覽 <span class="nav-dropdown-sub">Evidence-Based Aromatherapy</span>
+                芳療能做什麼 <span class="nav-dropdown-sub">What It Supports</span>
               </a>
             </div>
           </div>
@@ -224,7 +224,7 @@ function layout({ title, description, activeNav, activeSub = '', fullBleed = fal
         <div class="mobile-menu-label">About 關於</div>
         <a href="/about/" class="mobile-menu-sub">— 關於我</a>
         <a href="/process/" class="mobile-menu-sub">— 諮詢流程</a>
-        <a href="/aromatherapy-overview/" class="mobile-menu-sub">— 實證芳療總覽</a>
+        <a href="/aromatherapy-overview/" class="mobile-menu-sub">— 芳療能做什麼</a>
       </div>
       <div class="mobile-menu-group">
         <div class="mobile-menu-label">Curations 策展生活</div>
