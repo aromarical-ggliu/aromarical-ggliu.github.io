@@ -306,6 +306,16 @@ function renderArtistFeature(f) {
               : ''
           }
 
+          ${
+            f.curatorNote
+              ? `
+            <div class="artist-curator-note">
+              <p class="artist-curator-label">${escapeHtml(f.curatorNoteLabel || "CURATOR'S NOTE · 觀畫小記")}</p>
+              <p class="artist-curator-text">${escapeHtml(f.curatorNote)}</p>
+            </div>`
+              : ''
+          }
+
           <div class="artist-credit-row">
             <div class="artist-credit-name">
               藝術家與啟蒙老師｜<strong>${escapeHtml(f.artistName || '')}</strong>

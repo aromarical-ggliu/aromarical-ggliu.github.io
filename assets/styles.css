@@ -2005,6 +2005,30 @@ img {
   margin-bottom: 0;
 }
 
+.artist-curator-note {
+  background: rgba(244, 241, 234, 0.72);
+  border-left: 2px solid var(--moss);
+  padding: 18px 22px;
+  margin-bottom: 24px;
+}
+
+.artist-curator-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--moss);
+  margin: 0 0 8px;
+}
+
+.artist-curator-text {
+  font-family: var(--font-serif-zh);
+  font-weight: 300;
+  font-size: 14.5px;
+  line-height: 2.05;
+  color: var(--ink);
+  margin: 0;
+  letter-spacing: 0.03em;
+}
+
 .artist-credit-row {
   display: flex;
   flex-wrap: wrap;
