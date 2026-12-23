@@ -310,7 +310,7 @@ function renderArtistFeature(f) {
             f.curatorNote
               ? `
             <div class="artist-curator-note">
-              <p class="artist-curator-label">${escapeHtml(f.curatorNoteLabel || "CURATOR'S NOTE · 觀畫小記")}</p>
+              <p class="artist-curator-label">${escapeHtml(f.curatorNoteLabel || "CURATOR'S NOTE · 觀賞小記")}</p>
               <p class="artist-curator-text">${escapeHtml(f.curatorNote)}</p>
             </div>`
               : ''
