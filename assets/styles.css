@@ -1227,6 +1227,59 @@ img {
   color: var(--ink);
 }
 
+.article-subtitle {
+  font-family: var(--font-serif-zh);
+  font-weight: 300;
+  font-size: clamp(1.05rem, 1.8vw, 1.24rem);
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  color: var(--tea);
+  margin: 10px 0 0;
+}
+
+.article-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 20px;
+}
+
+.article-keyword-pill {
+  font-family: var(--font-serif-zh);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+  padding: 4px 12px;
+  background: rgba(250, 248, 244, 0.78);
+  border: 1px solid var(--hairline);
+}
+
+.article-companion {
+  margin-top: 44px;
+  padding: 22px 24px;
+  background: #FAF8F4;
+  border: 1px solid var(--hairline);
+  border-left: 2px solid var(--moss);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.article-companion-text {
+  font-size: 13.5px;
+  color: var(--driftwood);
+  margin: 0;
+}
+
+.article-companion-text strong {
+  color: var(--ink);
+  font-weight: 400;
+  font-family: var(--font-serif-zh);
+  letter-spacing: 0.06em;
+}
+
 .article-end {
   margin-top: 56px;
   padding-top: 32px;

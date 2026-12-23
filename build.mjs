@@ -350,24 +350,44 @@ function renderArticlePage(post, roomMeta) {
   const imgBlock = post.image
     ? `<div class="article-hero-img"><img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" /></div>`
     : '';
+  const subtitleBlock = post.subtitle
+    ? `<p class="article-subtitle">${escapeHtml(post.subtitle)}</p>`
+    : '';
+  const keywordsList = post.keywords
+    ? post.keywords.split('|').map((k) => k.trim()).filter(Boolean)
+    : [];
+  const keywordsBlock = keywordsList.length
+    ? `<div class="article-keywords">${keywordsList.map((k) => `<span class="article-keyword-pill">${escapeHtml(k)}</span>`).join('')}</div>`
+    : '';
+  const companionBlock = post.companionUrl
+    ? `
+        <aside class="article-companion">
+          <p class="article-companion-text">${escapeHtml(post.companionText || '')}<strong>${escapeHtml(post.companionTitle || '')}</strong></p>
+          <a href="${escapeHtml(post.companionUrl)}" class="text-link">${escapeHtml(post.companionCta || '延伸閱讀 →')}</a>
+        </aside>`
+    : '';
+
   return layout({
-    title: post.title,
+    title: post.subtitle ? `${post.title}｜${post.subtitle}` : post.title,
     description: post.excerpt || post.title,
     activeNav: roomMeta.navGroup,
     activeSub: roomMeta.key,
     content: `
       <article class="main-section container-narrow">
         <a href="/${roomMeta.key}/" class="article-back">← 返回 ${escapeHtml(roomMeta.label)}</a>
-        <div class="page-header" style="margin-bottom: 32px;">
+        <div class="page-header" style="margin-bottom: 36px;">
           <p class="eyebrow${roomMeta.moss ? ' moss' : ''}">${escapeHtml(roomMeta.eyebrow)} · ${escapeHtml(post.date || '')}</p>
           <h1 class="page-title">${escapeHtml(post.title)}</h1>
-          ${post.tag ? `<p class="page-lead" style="margin-top: 10px; font-size: 13px;">${escapeHtml(post.tag)}${post.subtag ? ` ｜ ${escapeHtml(post.subtag)}` : ''}</p>` : ''}
+          ${subtitleBlock}
+          ${post.tag ? `<p class="page-lead" style="margin-top: 12px; font-size: 13px;">${escapeHtml(post.tag)}${post.subtag ? ` ｜ ${escapeHtml(post.subtag)}` : ''}</p>` : ''}
+          ${keywordsBlock}
         </div>
         ${imgBlock}
         <div class="article-prose">
           ${post.html}
         </div>
         ${renderArtistFeature(post.feature)}
+        ${companionBlock}
         <div class="article-end">
           <a href="/${roomMeta.key}/" class="text-link">← 瀏覽更多「${escapeHtml(roomMeta.label)}」</a>
           <a href="/connect/" class="btn btn-quiet">留一盞茶的時間・交流感想</a>
