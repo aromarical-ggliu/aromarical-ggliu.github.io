@@ -415,7 +415,7 @@ writePage(
               <div>
                 <div class="card-meta"><span>ROOM 03</span><span class="serif-en">EXPLORATIONS</span></div>
                 <h3 class="card-title">探索&amp;挑戰</h3>
-                <p class="card-desc">記錄我如何一次次跨出舒適圈、向宇宙敞開——由新學騎馬、陶藝、建築速寫到未知的跨界體驗。</p>
+                <p class="card-desc">不自我設限的探索。深信人生真正的目的在於體驗，感受每一次新鮮感、回憶與細微感通，活出屬於自己的精彩。</p>
               </div>
               <div class="card-action">進入展廳 →</div>
             </a>
@@ -491,11 +491,11 @@ writePage(
             </div>
             <div>
               <div class="timeline-label">沉澱｜芳療實踐 × 東方哲思</div>
-              <p class="timeline-text">累積超過 30 個身心芳療實踐樣本，同時回歸內心熱愛——深研中國哲學、命理思維與書法，將「形下身體照顧」與「形上生命定向」打通。</p>
+              <p class="timeline-text">累積超過 40 個身心芳療實踐樣本，同時回歸內心熱愛——深研中國哲學、命理思維與書法，將「形下身體照顧」與「形上生命定向」打通，實踐被真正視為一個獨立完整個體來看的體驗。</p>
             </div>
             <div>
               <div class="timeline-label">當下與未來｜Aromarical 澱妍之間</div>
-              <p class="timeline-text">拒絕流水線與速成，以七年為尺度的有機沉澱——一邊以生活美學與破界挑戰滋養自身，一邊陪伴少數有緣人活出更清明、流暢的生命狀態。</p>
+              <p class="timeline-text">拒絕流水線與速成，以一生為尺度的有機沉澱——一邊以生活美學與破界挑戰滋養自身，一邊陪伴少數有緣人活出更清明、流暢的生命狀態。</p>
             </div>
           </div>
         </div>
