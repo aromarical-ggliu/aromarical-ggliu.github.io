@@ -114,31 +114,41 @@
 
   <main class="container">
     
-      <section class="main-section container-narrow">
+      <section class="main-section container-narrow" data-sortable-room>
         <div class="page-header">
           <p class="eyebrow">Room 01 · Philosophy &amp; Dao</p>
           <h1 class="page-title">道與哲思</h1>
           <p class="page-lead">關於生命見解、價值觀、與做人的靜心反思。像翻開一本留白充裕的書頁。</p>
         </div>
 
-        <div class="essay-list">
+        <div class="room-toolbar end-only">
+    <div class="subtle-sort" role="group" aria-label="文章排序方式">
+      <span class="sort-label">排列</span>
+      <button type="button" class="sort-btn active" data-sort-mode="curated" aria-pressed="true">策展脈絡</button>
+      <span class="sort-divider">/</span>
+      <button type="button" class="sort-btn" data-sort-mode="latest" aria-pressed="false">最新發布</button>
+    </div></div>
+
+        <div class="essay-list" data-sortable-list>
           
-            <article class="essay-item">
+            <article class="essay-item" data-post-slug="philosophy/no-two-drops-alike" data-curated-index="0" data-sort-date="20261224">
               <div class="essay-meta">
                 <span>2025.12</span>
                 <span>·</span>
                 <span class="essay-tag">品牌初心</span>
+                <span class="read-dot">已讀</span>
               </div>
-              <h2 class="essay-title"><a href="/philosophy/no-two-drops-alike/">《沒有一滴精油是完全一樣的》</a></h2>
+              <h2 class="essay-title"><a href="/philosophy/no-two-drops-alike/">《Aromarical 的起點｜當「理解一個人」變得奢侈》</a></h2>
               <p class="essay-excerpt">從臨床制度裡的無力感，到坐到診症室另一邊作為求診者的切身落差，再到課堂上那句「世界上沒有一滴精油是完全一樣的」——這就是我創立 Aromarical 的起點。</p>
               <a href="/philosophy/no-two-drops-alike/" class="text-link">閱讀全文 →</a>
             </article>
 
-            <article class="essay-item">
+            <article class="essay-item" data-post-slug="philosophy/everyone-has-their-own-dao" data-curated-index="1" data-sort-date="20260701">
               <div class="essay-meta">
                 <span>2026.07</span>
                 <span>·</span>
                 <span class="essay-tag">生命哲學</span>
+                <span class="read-dot">已讀</span>
               </div>
               <h2 class="essay-title"><a href="/philosophy/everyone-has-their-own-dao/">《每個人都有自己需要的一套，自己的道》</a></h2>
               <p class="essay-excerpt">做私人諮詢這段時間，接觸過許多不同的人，聽過很多不同的故事。我越來越深信，每個人都是獨一無二的，連天生的性格與命運都全然不同，自然無法用同一套標準去衡量所有人。</p>

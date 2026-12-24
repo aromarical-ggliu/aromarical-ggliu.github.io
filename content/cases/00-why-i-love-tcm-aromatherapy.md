@@ -3,6 +3,7 @@ title: 為何我會愛上中醫芳療
 subtitle: 中醫芳療的智慧與魅力
 slug: why-i-love-tcm-aromatherapy
 date: 2026.12
+addedDate: 2026-12-23
 tag: TCM AROMATHERAPY · 01
 subtag: 中醫芳療 × 研究與理念
 category: research

@@ -3216,3 +3216,318 @@ img {
   .aroma-closing-actions { flex-direction: column; width: 100%; }
   .aroma-closing-actions .btn { width: 100%; }
 }
+
+/* ==========================================================================
+   Dual-Track Curation: Home Recent Additions, Subtle Sort, Read Marker & Series
+   ========================================================================== */
+
+.recent-section {
+  margin-top: 56px;
+}
+
+.recent-sheet {
+  background: #FAF8F4;
+  border: 1px solid var(--hairline);
+  padding: 28px 34px;
+}
+
+.recent-sheet-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.recent-sheet-title {
+  font-family: var(--font-serif-zh);
+  font-weight: 400;
+  font-size: 15.5px;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.recent-sheet-sub {
+  font-family: var(--font-serif-en);
+  font-size: 11.5px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--tea);
+}
+
+.recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.recent-row {
+  display: grid;
+  grid-template-columns: 74px 112px 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 17px 6px;
+  border-bottom: 1px solid rgba(43, 41, 38, 0.07);
+  transition: background 0.2s ease, padding-left 0.2s ease;
+}
+
+.recent-row:last-child { border-bottom: none; }
+
+.recent-row:hover {
+  background: rgba(244, 241, 234, 0.72);
+  padding-left: 12px;
+}
+
+.recent-date {
+  font-family: var(--font-serif-en);
+  font-size: 13.5px;
+  letter-spacing: 0.12em;
+  color: var(--driftwood);
+}
+
+.recent-room {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--tea);
+  padding: 2px 9px;
+  border: 1px solid rgba(141, 113, 89, 0.3);
+  background: rgba(141, 113, 89, 0.05);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.recent-room.moss {
+  color: var(--moss);
+  border-color: rgba(110, 119, 104, 0.3);
+  background: rgba(110, 119, 104, 0.05);
+}
+
+.recent-name-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.recent-name {
+  font-family: var(--font-serif-zh);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  transition: color 0.2s ease;
+}
+
+.recent-arrow {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--driftwood);
+  white-space: nowrap;
+}
+
+/* Understated Room Sort Toolbar */
+.room-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.room-toolbar.end-only {
+  justify-content: flex-end;
+  margin-top: -12px;
+  margin-bottom: 26px;
+}
+
+.room-toolbar .filter-row {
+  margin-bottom: 0;
+}
+
+.subtle-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--driftwood);
+}
+
+.sort-label {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: rgba(110, 106, 99, 0.72);
+}
+
+.sort-btn {
+  padding: 3px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid transparent;
+  color: var(--driftwood);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.sort-btn:hover { color: var(--ink); }
+
+.sort-btn.active {
+  color: var(--ink);
+  font-weight: 400;
+  border-bottom-color: var(--tea);
+}
+
+.sort-divider {
+  color: rgba(43, 41, 38, 0.22);
+  user-select: none;
+}
+
+/* Quiet Local Read-State Indicator */
+.read-dot {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--moss);
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.read-dot::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--moss);
+}
+
+.is-read .read-dot {
+  display: inline-flex;
+}
+
+.is-read .essay-title,
+.is-read .card-title,
+.is-read .aes-title,
+.is-read .recent-name {
+  color: var(--driftwood);
+}
+
+.card-subtitle-sm {
+  font-family: var(--font-serif-zh);
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--tea);
+  margin: -4px 0 10px;
+}
+
+/* Saved Logical Series Trail (auto-renders when future posts share a series) */
+.series-trail {
+  margin: 0 0 38px;
+  padding: 24px 26px;
+  background: #FAF8F4;
+  border: 1px solid var(--hairline);
+}
+
+.series-trail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 14px;
+}
+
+.series-trail-title {
+  font-family: var(--font-serif-zh);
+  font-weight: 400;
+  font-size: 14.5px;
+  letter-spacing: 0.08em;
+  margin: 0;
+  color: var(--ink);
+}
+
+.series-trail-note {
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  color: var(--tea);
+}
+
+.series-trail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.series-trail-item {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--washi);
+  border: 1px solid var(--hairline);
+  font-size: 13.8px;
+  color: var(--ink-soft);
+  transition: border-color 0.2s ease;
+}
+
+.series-trail-item:hover {
+  border-color: var(--hairline-strong);
+}
+
+.series-trail-item.current {
+  background: rgba(141, 113, 89, 0.08);
+  border-color: rgba(141, 113, 89, 0.34);
+  color: var(--ink);
+}
+
+.series-trail-num {
+  font-family: var(--font-serif-en);
+  font-size: 13.5px;
+  letter-spacing: 0.14em;
+  color: var(--tea);
+}
+
+.series-trail-state {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--driftwood);
+}
+
+.series-trail-item.current .series-trail-state {
+  color: var(--tea-dark);
+}
+
+@media (max-width: 860px) {
+  .recent-sheet { padding: 22px 20px; }
+  .recent-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 15px 0;
+  }
+  .recent-row:hover { padding-left: 0; }
+  .recent-room { width: fit-content; }
+  .room-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .room-toolbar.end-only {
+    align-items: flex-end;
+  }
+  .series-trail { padding: 20px 18px; }
+  .series-trail-item { grid-template-columns: 32px 1fr; }
+  .series-trail-state { grid-column: 2; }
+}

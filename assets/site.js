@@ -242,4 +242,83 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  // Quiet localStorage read-state tracker (zero login, zero external tracking)
+  const READ_KEY = 'aromarical_read_v1';
+  const loadReadSet = () => {
+    try {
+      const raw = window.localStorage.getItem(READ_KEY);
+      return new Set(raw ? JSON.parse(raw) : []);
+    } catch {
+      return new Set();
+    }
+  };
+  const saveReadSet = (set) => {
+    try {
+      window.localStorage.setItem(READ_KEY, JSON.stringify(Array.from(set).slice(-200)));
+    } catch {
+      // Ignore storage quota or private-mode restrictions
+    }
+  };
+
+  const readSet = loadReadSet();
+  const articleEl = document.querySelector('[data-article-slug]');
+  if (articleEl) {
+    const slug = articleEl.dataset.articleSlug;
+    if (slug) {
+      readSet.add(slug);
+      saveReadSet(readSet);
+    }
+  }
+
+  document.querySelectorAll('[data-post-slug]').forEach((el) => {
+    const slug = el.dataset.postSlug;
+    if (slug && readSet.has(slug)) {
+      el.classList.add('is-read');
+    }
+  });
+
+  // Understated Room Sort Toggle (策展脈絡 / 最新發布)
+  const SORT_KEY = 'aromarical_sort_pref';
+  document.querySelectorAll('[data-sortable-room]').forEach((room) => {
+    const list = room.querySelector('[data-sortable-list]');
+    const btns = room.querySelectorAll('[data-sort-mode]');
+    if (!list || !btns.length) return;
+
+    const applySort = (mode, persist) => {
+      const items = Array.from(list.children).filter((el) => el.hasAttribute('data-curated-index'));
+      items.sort((a, b) => {
+        if (mode === 'latest') {
+          const da = Number(a.dataset.sortDate || 0);
+          const db = Number(b.dataset.sortDate || 0);
+          if (db !== da) return db - da;
+        }
+        return Number(a.dataset.curatedIndex || 0) - Number(b.dataset.curatedIndex || 0);
+      });
+      items.forEach((item) => list.appendChild(item));
+      btns.forEach((b) => {
+        const isAct = b.dataset.sortMode === mode;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-pressed', String(isAct));
+      });
+      if (persist) {
+        try {
+          window.localStorage.setItem(SORT_KEY, mode);
+        } catch {
+          // Ignore storage restrictions
+        }
+      }
+    };
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => applySort(btn.dataset.sortMode, true));
+    });
+
+    try {
+      const saved = window.localStorage.getItem(SORT_KEY);
+      if (saved === 'latest') applySort('latest', false);
+    } catch {
+      // Default remains curated order
+    }
+  });
 });

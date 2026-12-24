@@ -2,6 +2,7 @@
 title: 一愛好一世界｜遇見書法的頭兩個月
 slug: ink-and-whitespace
 date: 2026.12
+addedDate: 2026-12-22
 tag: 書法
 image: /assets/images/aes-calligraphy-desk.jpg
 excerpt: 過去一直以為自己天生三分鐘熱度，直到遇見書法，才發現原來一份由心而發的喜愛，真的能讓眼前的世界從此變得不一樣。內含啟蒙老師詩念授權展示作品《三心兩意》。

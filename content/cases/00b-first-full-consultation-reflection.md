@@ -3,6 +3,7 @@ title: 第一次完整諮詢教會我的事
 subtitle: 身體比頭腦更誠實，而成長始於每一次真實的歷練
 slug: first-full-consultation-reflection
 date: 2025.12
+addedDate: 2026-12-21
 tag: PRACTICE NOTE · 02
 subtag: 實踐手記 × Aroma Profiling
 category: insight

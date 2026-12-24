@@ -114,7 +114,7 @@
 
   <main class="container">
     
-      <section class="main-section">
+      <section class="main-section" data-sortable-room>
         <div class="page-header">
           <p class="eyebrow moss">Room 04 · Practice Insights &amp; Research</p>
           <h1 class="page-title">個案與研究</h1>
@@ -143,84 +143,117 @@
           </div>
         </a>
 
-        <div class="filter-row">
-          <button type="button" class="filter-btn active" data-filter="all">全部內容</button>
-          <button type="button" class="filter-btn" data-filter="insight">共性洞察與見解</button>
-          <button type="button" class="filter-btn" data-filter="research">研究與工具企劃</button>
+        <div class="room-toolbar">
+          <div class="filter-row">
+            <button type="button" class="filter-btn active" data-filter="all">全部內容</button>
+            <button type="button" class="filter-btn" data-filter="insight">共性洞察與見解</button>
+            <button type="button" class="filter-btn" data-filter="research">研究與工具企劃</button>
+          </div>
+          
+    <div class="subtle-sort" role="group" aria-label="文章排序方式">
+      <span class="sort-label">排列</span>
+      <button type="button" class="sort-btn active" data-sort-mode="curated" aria-pressed="true">策展脈絡</button>
+      <span class="sort-divider">/</span>
+      <button type="button" class="sort-btn" data-sort-mode="latest" aria-pressed="false">最新發布</button>
+    </div>
         </div>
 
-        <div class="rooms-grid">
+        <div class="rooms-grid" data-sortable-list>
           
-            <a href="/cases/why-i-love-tcm-aromatherapy/" class="gallery-card case-item" data-cat="research">
+            <a href="/cases/why-i-love-tcm-aromatherapy/" class="gallery-card case-item" data-cat="research" data-post-slug="cases/why-i-love-tcm-aromatherapy" data-curated-index="0" data-sort-date="20261223">
               <div>
                 <div class="card-meta">
                   <span>TCM AROMATHERAPY · 01</span>
                   <span>中醫芳療 × 研究與理念</span>
                 </div>
                 <h2 class="card-title">為何我會愛上中醫芳療</h2>
+                <p class="card-subtitle-sm">中醫芳療的智慧與魅力</p>
                 <p class="card-desc">初遇中醫芳療時，心裡升起的不是新鮮，而是一種久違的熟悉——從天人合一的整體觀、陰陽動態平衡與三因制宜，到上工治未病的多元日常養防與形神同治，這套承載深厚文化又能被科學驗證的實踐方式，正與我一直想活出來的生活哲學不謀而合。</p>
               </div>
-              <div class="card-action" style="color: var(--tea);">閱讀全文 →</div>
+              <div class="card-action" style="color: var(--tea); display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                <span>閱讀全文 →</span>
+                <span class="read-dot">已讀</span>
+              </div>
             </a>
 
-            <a href="/cases/first-full-consultation-reflection/" class="gallery-card case-item" data-cat="insight">
+            <a href="/cases/first-full-consultation-reflection/" class="gallery-card case-item" data-cat="insight" data-post-slug="cases/first-full-consultation-reflection" data-curated-index="1" data-sort-date="20261221">
               <div>
                 <div class="card-meta moss">
                   <span>PRACTICE NOTE · 02</span>
                   <span>實踐手記 × Aroma Profiling</span>
                 </div>
                 <h2 class="card-title">第一次完整諮詢教會我的事</h2>
+                <p class="card-subtitle-sm">身體比頭腦更誠實，而成長始於每一次真實的歷練</p>
                 <p class="card-desc">人生第一次完整的一對一芳療諮詢，比想像中更混亂、更即興，同時也更觸動人心——看見現代人習以為常的身體訊號，也在現場見證身體如何比頭腦更誠實。</p>
               </div>
-              <div class="card-action" style="color: var(--tea);">閱讀全文 →</div>
+              <div class="card-action" style="color: var(--tea); display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                <span>閱讀全文 →</span>
+                <span class="read-dot">已讀</span>
+              </div>
             </a>
 
-            <a href="/cases/why-clear-minded-people-burn-out/" class="gallery-card case-item" data-cat="insight">
+            <a href="/cases/why-clear-minded-people-burn-out/" class="gallery-card case-item" data-cat="insight" data-post-slug="cases/why-clear-minded-people-burn-out" data-curated-index="2" data-sort-date="20261201">
               <div>
                 <div class="card-meta moss">
                   <span>PATTERN INSIGHT · 01</span>
                   <span>情緒與內耗觀察</span>
                 </div>
                 <h2 class="card-title">為什麼越清醒、越努力的人，反而最容易陷入長期內耗？</h2>
+                
                 <p class="card-desc">在許多次深度對談裡反覆看見一個共通困局，當理智跑得太快、標準訂得太高，卻忽略了身體與內在節奏的極限時，困住我們的往往不是事件本身，而是「不容許自己停下來」的執念。</p>
               </div>
-              <div class="card-action" style="color: var(--tea);">閱讀全文 →</div>
+              <div class="card-action" style="color: var(--tea); display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                <span>閱讀全文 →</span>
+                <span class="read-dot">已讀</span>
+              </div>
             </a>
 
-            <a href="/cases/talking-mats-gentle-awareness/" class="gallery-card case-item" data-cat="research">
+            <a href="/cases/talking-mats-gentle-awareness/" class="gallery-card case-item" data-cat="research" data-post-slug="cases/talking-mats-gentle-awareness" data-curated-index="3" data-sort-date="20261201">
               <div>
                 <div class="card-meta">
                   <span>RESEARCH PROJECT · 02</span>
                   <span>諮詢工具研發</span>
                 </div>
                 <h2 class="card-title">Talking Mats × 溫柔覺察｜如何幫高防備者自然看見本心</h2>
+                
                 <p class="card-desc">研究如何將可視化溝通工具「Talking Mats」融入一對一價值觀與情緒梳理，讓一時說不出口的思緒變得具體可見，溫柔放下防備與執著。</p>
               </div>
-              <div class="card-action" style="color: var(--tea);">閱讀全文 →</div>
+              <div class="card-action" style="color: var(--tea); display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                <span>閱讀全文 →</span>
+                <span class="read-dot">已讀</span>
+              </div>
             </a>
 
-            <a href="/cases/five-elements-and-inner-friction/" class="gallery-card case-item" data-cat="research">
+            <a href="/cases/five-elements-and-inner-friction/" class="gallery-card case-item" data-cat="research" data-post-slug="cases/five-elements-and-inner-friction" data-curated-index="4" data-sort-date="20261201">
               <div>
                 <div class="card-meta">
                   <span>CROSS-DISCIPLINARY · 03</span>
                   <span>五行哲思 × 心理機制</span>
                 </div>
                 <h2 class="card-title">五行生剋流轉與現代心理內耗的對接筆記</h2>
+                
                 <p class="card-desc">為何有些人「越想休息反而越焦慮」？從命理格局、五行寒暖與身心機制切入，整理不同體質與心性背後的心力消耗規律與實用自處方向。</p>
               </div>
-              <div class="card-action" style="color: var(--tea);">閱讀全文 →</div>
+              <div class="card-action" style="color: var(--tea); display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                <span>閱讀全文 →</span>
+                <span class="read-dot">已讀</span>
+              </div>
             </a>
 
-            <a href="/cases/listening-to-body-rhythms/" class="gallery-card case-item" data-cat="insight">
+            <a href="/cases/listening-to-body-rhythms/" class="gallery-card case-item" data-cat="insight" data-post-slug="cases/listening-to-body-rhythms" data-curated-index="5" data-sort-date="20261201">
               <div>
                 <div class="card-meta moss">
                   <span>PRACTICE NOTE · 04</span>
                   <span>身心訊號與生活節奏</span>
                 </div>
                 <h2 class="card-title">長期緊繃與反覆身體訊號｜從急於「解決」到聽懂生活規律</h2>
+                
                 <p class="card-desc">從多次身心芳療實踐裡歸納出一個實用思路，比起追求一步到位的萬能配方，先看懂誘因（Trigger）、反覆規律（Pattern）與日常可行性，才是長遠安頓身體的起點。</p>
               </div>
-              <div class="card-action" style="color: var(--tea);">閱讀全文 →</div>
+              <div class="card-action" style="color: var(--tea); display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                <span>閱讀全文 →</span>
+                <span class="read-dot">已讀</span>
+              </div>
             </a>
         </div>
 

@@ -1,8 +1,9 @@
 ---
-title: 沒有一滴精油是完全一樣的
-subtitle: 我為什麼走到這裡，以及創立 Aromarical 的起點
+title: Aromarical 的起點
+subtitle: 當「理解一個人」變得奢侈
 slug: no-two-drops-alike
 date: 2025.12
+addedDate: 2026-12-24
 tag: 品牌初心
 subtag: 2025 年底紀錄整理
 excerpt: 從臨床制度裡的無力感，到坐到診症室另一邊作為求診者的切身落差，再到課堂上那句「世界上沒有一滴精油是完全一樣的」——這就是我創立 Aromarical 的起點。

@@ -114,43 +114,60 @@
 
   <main class="container">
     
-      <section class="main-section">
+      <section class="main-section" data-sortable-room>
         <div class="page-header">
           <p class="eyebrow">Room 02 · Aesthetics of Living</p>
           <h1 class="page-title">生活美學</h1>
           <p class="page-lead">記錄我的美學浸淫與學習反思，一隻捧在手心溫潤的器物、午後灑落桌面的光影、一幅靜心的中文書法，以及如何將「美」帶進日常的屋簷下。</p>
         </div>
 
-        <div class="aesthetics-grid">
+        <div class="room-toolbar end-only">
+    <div class="subtle-sort" role="group" aria-label="文章排序方式">
+      <span class="sort-label">排列</span>
+      <button type="button" class="sort-btn active" data-sort-mode="curated" aria-pressed="true">策展脈絡</button>
+      <span class="sort-divider">/</span>
+      <button type="button" class="sort-btn" data-sort-mode="latest" aria-pressed="false">最新發布</button>
+    </div></div>
+
+        <div class="aesthetics-grid" data-sortable-list>
           
-            <a href="/aesthetics/ink-and-whitespace/" class="aes-card">
+            <a href="/aesthetics/ink-and-whitespace/" class="aes-card" data-post-slug="aesthetics/ink-and-whitespace" data-curated-index="0" data-sort-date="20261222">
               <div class="photo-frame landscape" style="border: none; border-bottom: 1px solid var(--hairline);">
                 <img src="/assets/images/aes-calligraphy-desk.jpg" alt="一愛好一世界｜遇見書法的頭兩個月" />
               </div>
               <div class="aes-card-body">
-                <div class="aes-tag">書法</div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                  <div class="aes-tag">書法</div>
+                  <span class="read-dot">已讀</span>
+                </div>
                 <h2 class="aes-title">一愛好一世界｜遇見書法的頭兩個月</h2>
                 <p class="card-desc">過去一直以為自己天生三分鐘熱度，直到遇見書法，才發現原來一份由心而發的喜愛，真的能讓眼前的世界從此變得不一樣。內含啟蒙老師詩念授權展示作品《三心兩意》。</p>
               </div>
             </a>
 
-            <a href="/aesthetics/warm-light-and-teacup/" class="aes-card">
+            <a href="/aesthetics/warm-light-and-teacup/" class="aes-card" data-post-slug="aesthetics/warm-light-and-teacup" data-curated-index="1" data-sort-date="20261201">
               <div class="photo-frame landscape" style="border: none; border-bottom: 1px solid var(--hairline);">
                 <img src="/assets/images/aes-warm-lamp-cup.jpg" alt="從一盞暖光與一隻茶杯開始，建立家的溫度" />
               </div>
               <div class="aes-card-body">
-                <div class="aes-tag">器物與光線</div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                  <div class="aes-tag">器物與光線</div>
+                  <span class="read-dot">已讀</span>
+                </div>
                 <h2 class="aes-title">從一盞暖光與一隻茶杯開始，建立家的溫度</h2>
                 <p class="card-desc">原來生活美學不是遙不可及的室內設計，而是學會為每天觸碰的微小器物，留下選擇與感受的餘裕。</p>
               </div>
             </a>
 
-            <a href="/aesthetics/misty-morning-path/" class="aes-card">
+            <a href="/aesthetics/misty-morning-path/" class="aes-card" data-post-slug="aesthetics/misty-morning-path" data-curated-index="2" data-sort-date="20261201">
               <div class="photo-frame landscape" style="border: none; border-bottom: 1px solid var(--hairline);">
                 <img src="/assets/images/aes-misty-garden.jpg" alt="霧氣散開前的山色與一處靜謐空間" />
               </div>
               <div class="aes-card-body">
-                <div class="aes-tag">自然景象・旅途微光</div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                  <div class="aes-tag">自然景象・旅途微光</div>
+                  <span class="read-dot">已讀</span>
+                </div>
                 <h2 class="aes-title">霧氣散開前的山色與一處靜謐空間</h2>
                 <p class="card-desc">作為一個單純的欣賞者，收藏旅途中遇見的建築比例、特色住宿與自然色彩，慢慢長出屬於自己的眼光。</p>
               </div>

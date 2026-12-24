@@ -92,6 +92,15 @@ function renderMarkdown(md) {
   return blocks.join('\n');
 }
 
+function parseSortDate(meta) {
+  const raw = String(meta.addedDate || meta.date || '').trim();
+  const digits = raw.replace(/\D/g, '');
+  if (digits.length >= 8) return Number(digits.slice(0, 8));
+  if (digits.length === 6) return Number(`${digits}01`);
+  if (digits.length === 4) return Number(`${digits}0101`);
+  return 0;
+}
+
 function loadRoomPosts(roomName) {
   const dir = path.join(CONTENT_DIR, roomName);
   if (!fs.existsSync(dir)) return [];
@@ -99,7 +108,7 @@ function loadRoomPosts(roomName) {
     .readdirSync(dir)
     .filter((f) => f.endsWith('.md'))
     .sort();
-  return files.map((file) => {
+  return files.map((file, idx) => {
     const raw = fs.readFileSync(path.join(dir, file), 'utf8');
     const { meta, body } = parseFrontmatter(raw);
     const slug = meta.slug || file.replace(/\.md$/, '');
@@ -111,6 +120,9 @@ function loadRoomPosts(roomName) {
       ...meta,
       slug,
       room: roomName,
+      postKey: `${roomName}/${slug}`,
+      curatedIndex: idx,
+      sortDate: parseSortDate(meta),
       url: `/${roomName}/${slug}/`,
       html: renderMarkdown(body),
       feature,
@@ -346,7 +358,46 @@ function renderArtistFeature(f) {
   `;
 }
 
-function renderArticlePage(post, roomMeta) {
+function renderSeriesTrail(post, roomPosts = []) {
+  if (!post.series) return '';
+  const peers = roomPosts
+    .filter((p) => p.series === post.series)
+    .sort((a, b) => Number(a.seriesOrder || a.curatedIndex) - Number(b.seriesOrder || b.curatedIndex));
+  if (peers.length < 2) return '';
+  const items = peers
+    .map((item, i) => {
+      const num = String(i + 1).padStart(2, '0');
+      const isCurrent = item.slug === post.slug;
+      const inner = `
+        <span class="series-trail-num">${num}</span>
+        <span>${escapeHtml(item.title)}</span>
+        <span class="series-trail-state">${isCurrent ? '正在閱讀' : '前往閱讀 →'}</span>`;
+      return isCurrent
+        ? `<li class="series-trail-item current">${inner}</li>`
+        : `<li><a href="${item.url}" class="series-trail-item" data-post-slug="${escapeHtml(item.postKey)}">${inner}</a></li>`;
+    })
+    .join('\n');
+  return `
+    <nav class="series-trail" aria-label="系列文章閱讀次序">
+      <div class="series-trail-head">
+        <h2 class="series-trail-title">系列脈絡｜${escapeHtml(post.series)}</h2>
+        <span class="series-trail-note">共 ${peers.length} 篇 · 建議依序閱讀</span>
+      </div>
+      <ol class="series-trail-list">${items}</ol>
+    </nav>`;
+}
+
+function renderSubtleSort() {
+  return `
+    <div class="subtle-sort" role="group" aria-label="文章排序方式">
+      <span class="sort-label">排列</span>
+      <button type="button" class="sort-btn active" data-sort-mode="curated" aria-pressed="true">策展脈絡</button>
+      <span class="sort-divider">/</span>
+      <button type="button" class="sort-btn" data-sort-mode="latest" aria-pressed="false">最新發布</button>
+    </div>`;
+}
+
+function renderArticlePage(post, roomMeta, roomPosts = []) {
   const imgBlock = post.image
     ? `<div class="article-hero-img"><img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" /></div>`
     : '';
@@ -373,7 +424,7 @@ function renderArticlePage(post, roomMeta) {
     activeNav: roomMeta.navGroup,
     activeSub: roomMeta.key,
     content: `
-      <article class="main-section container-narrow">
+      <article class="main-section container-narrow" data-article-slug="${escapeHtml(post.postKey)}">
         <a href="/${roomMeta.key}/" class="article-back">← 返回 ${escapeHtml(roomMeta.label)}</a>
         <div class="page-header" style="margin-bottom: 36px;">
           <p class="eyebrow${roomMeta.moss ? ' moss' : ''}">${escapeHtml(roomMeta.eyebrow)} · ${escapeHtml(post.date || '')}</p>
@@ -382,6 +433,7 @@ function renderArticlePage(post, roomMeta) {
           ${post.tag ? `<p class="page-lead" style="margin-top: 12px; font-size: 13px;">${escapeHtml(post.tag)}${post.subtag ? ` ｜ ${escapeHtml(post.subtag)}` : ''}</p>` : ''}
           ${keywordsBlock}
         </div>
+        ${renderSeriesTrail(post, roomPosts)}
         ${imgBlock}
         <div class="article-prose">
           ${post.html}
@@ -547,6 +599,58 @@ writePage(
             </a>
           </div>
         </div>
+
+        ${(() => {
+          const roomLabelMap = {
+            philosophy: { label: '道與哲思', moss: false },
+            aesthetics: { label: '生活美學', moss: false },
+            explorations: { label: '探索&挑戰', moss: false },
+            cases: { label: '個案與研究', moss: true },
+          };
+          const recentThree = [
+            ...philosophyPosts,
+            ...aestheticsPosts,
+            ...explorationsPosts,
+            ...casesPosts,
+          ]
+            .sort((a, b) => b.sortDate - a.sortDate || a.curatedIndex - b.curatedIndex)
+            .slice(0, 3);
+
+          const rows = recentThree
+            .map((p) => {
+              const rm = roomLabelMap[p.room] || { label: '', moss: false };
+              const fullTitle = p.subtitle ? `${p.title}｜${p.subtitle}` : p.title;
+              const displayDate = p.addedDate
+                ? String(p.addedDate).slice(0, 7).replace('-', '.')
+                : p.date || '';
+              return `
+              <li>
+                <a href="${p.url}" class="recent-row" data-post-slug="${escapeHtml(p.postKey)}">
+                  <span class="recent-date">${escapeHtml(displayDate)}</span>
+                  <span class="recent-room${rm.moss ? ' moss' : ''}">${escapeHtml(rm.label)}</span>
+                  <span class="recent-name-wrap">
+                    <span class="recent-name">${escapeHtml(fullTitle)}</span>
+                    <span class="read-dot">已讀</span>
+                  </span>
+                  <span class="recent-arrow">閱讀 →</span>
+                </a>
+              </li>`;
+            })
+            .join('\n');
+
+          return `
+        <div class="recent-section">
+          <div class="recent-sheet">
+            <div class="recent-sheet-head">
+              <h2 class="recent-sheet-title">近期新作</h2>
+              <span class="recent-sheet-sub">Recent Additions · 3 Latest Notes</span>
+            </div>
+            <ul class="recent-list">
+              ${rows}
+            </ul>
+          </div>
+        </div>`;
+        })()}
 
         <div class="closing-section">
           <p class="eyebrow">A Quiet Invitation</p>
@@ -1733,24 +1837,27 @@ writePage(
     activeNav: 'curations',
     activeSub: 'philosophy',
     content: `
-      <section class="main-section container-narrow">
+      <section class="main-section container-narrow" data-sortable-room>
         <div class="page-header">
           <p class="eyebrow">Room 01 · Philosophy &amp; Dao</p>
           <h1 class="page-title">道與哲思</h1>
           <p class="page-lead">關於生命見解、價值觀、與做人的靜心反思。像翻開一本留白充裕的書頁。</p>
         </div>
 
-        <div class="essay-list">
+        ${philosophyPosts.length >= 2 ? `<div class="room-toolbar end-only">${renderSubtleSort()}</div>` : ''}
+
+        <div class="essay-list" data-sortable-list>
           ${philosophyPosts
             .map(
               (p) => `
-            <article class="essay-item">
+            <article class="essay-item" data-post-slug="${escapeHtml(p.postKey)}" data-curated-index="${p.curatedIndex}" data-sort-date="${p.sortDate}">
               <div class="essay-meta">
                 <span>${escapeHtml(p.date || '')}</span>
                 <span>·</span>
                 <span class="essay-tag">${escapeHtml(p.tag || '')}</span>
+                <span class="read-dot">已讀</span>
               </div>
-              <h2 class="essay-title"><a href="${p.url}">《${escapeHtml(p.title)}》</a></h2>
+              <h2 class="essay-title"><a href="${p.url}">《${escapeHtml(p.subtitle ? `${p.title}｜${p.subtitle}` : p.title)}》</a></h2>
               <p class="essay-excerpt">${escapeHtml(p.excerpt || '')}</p>
               <a href="${p.url}" class="text-link">閱讀全文 →</a>
             </article>`
@@ -1762,7 +1869,7 @@ writePage(
   })
 );
 for (const post of philosophyPosts) {
-  writePage(`philosophy/${post.slug}/index.html`, renderArticlePage(post, philRoom));
+  writePage(`philosophy/${post.slug}/index.html`, renderArticlePage(post, philRoom, philosophyPosts));
 }
 
 // 4. ROOM 02: AESTHETICS
@@ -1775,23 +1882,28 @@ writePage(
     activeNav: 'curations',
     activeSub: 'aesthetics',
     content: `
-      <section class="main-section">
+      <section class="main-section" data-sortable-room>
         <div class="page-header">
           <p class="eyebrow">Room 02 · Aesthetics of Living</p>
           <h1 class="page-title">生活美學</h1>
           <p class="page-lead">記錄我的美學浸淫與學習反思，一隻捧在手心溫潤的器物、午後灑落桌面的光影、一幅靜心的中文書法，以及如何將「美」帶進日常的屋簷下。</p>
         </div>
 
-        <div class="aesthetics-grid">
+        ${aestheticsPosts.length >= 2 ? `<div class="room-toolbar end-only">${renderSubtleSort()}</div>` : ''}
+
+        <div class="aesthetics-grid" data-sortable-list>
           ${aestheticsPosts
             .map(
               (p) => `
-            <a href="${p.url}" class="aes-card">
+            <a href="${p.url}" class="aes-card" data-post-slug="${escapeHtml(p.postKey)}" data-curated-index="${p.curatedIndex}" data-sort-date="${p.sortDate}">
               <div class="photo-frame landscape" style="border: none; border-bottom: 1px solid var(--hairline);">
                 <img src="${escapeHtml(p.image || '/assets/images/hero-wabi-vessel.jpg')}" alt="${escapeHtml(p.title)}" />
               </div>
               <div class="aes-card-body">
-                <div class="aes-tag">${escapeHtml(p.tag || '')}</div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                  <div class="aes-tag">${escapeHtml(p.tag || '')}</div>
+                  <span class="read-dot">已讀</span>
+                </div>
                 <h2 class="aes-title">${escapeHtml(p.title)}</h2>
                 <p class="card-desc">${escapeHtml(p.excerpt || '')}</p>
               </div>
@@ -1804,7 +1916,7 @@ writePage(
   })
 );
 for (const post of aestheticsPosts) {
-  writePage(`aesthetics/${post.slug}/index.html`, renderArticlePage(post, aesRoom));
+  writePage(`aesthetics/${post.slug}/index.html`, renderArticlePage(post, aesRoom, aestheticsPosts));
 }
 
 // 5. ROOM 03: EXPLORATIONS
@@ -1817,17 +1929,20 @@ writePage(
     activeNav: 'curations',
     activeSub: 'explorations',
     content: `
-      <section class="main-section container-medium">
+      <section class="main-section container-medium" data-sortable-room>
         <div class="page-header">
           <p class="eyebrow">Room 03 · Explorations &amp; Challenges</p>
           <h1 class="page-title">探索&amp;挑戰</h1>
           <p class="page-lead">靜能觀照內心，動能擁抱廣闊世界。這裡記錄我一次次把自己當成初學者、向宇宙敞開去體驗新事物的真實足跡。</p>
         </div>
 
+        ${explorationsPosts.length >= 2 ? `<div class="room-toolbar end-only">${renderSubtleSort()}</div>` : ''}
+
+        <div data-sortable-list>
         ${explorationsPosts
           .map(
             (p) => `
-          <article class="exp-feature">
+          <article class="exp-feature" data-post-slug="${escapeHtml(p.postKey)}" data-curated-index="${p.curatedIndex}" data-sort-date="${p.sortDate}">
             <div class="exp-feature-img">
               <img src="${escapeHtml(p.image || '/assets/images/exp-equestrian-calm.jpg')}" alt="${escapeHtml(p.title)}" />
             </div>
@@ -1837,6 +1952,7 @@ writePage(
                   <span class="essay-tag">${escapeHtml(p.tag || '')}</span>
                   <span>·</span>
                   <span>${escapeHtml(p.date || '')}</span>
+                  <span class="read-dot">已讀</span>
                 </div>
                 <h2 class="essay-title" style="font-size: 1.4rem;"><a href="${p.url}">${escapeHtml(p.title)}</a></h2>
                 <p class="essay-excerpt">${escapeHtml(p.excerpt || '')}</p>
@@ -1848,6 +1964,7 @@ writePage(
           </article>`
           )
           .join('\n')}
+        </div>
 
         <div class="horizon-grid">
           <div class="horizon-card">
@@ -1871,7 +1988,7 @@ writePage(
   })
 );
 for (const post of explorationsPosts) {
-  writePage(`explorations/${post.slug}/index.html`, renderArticlePage(post, expRoom));
+  writePage(`explorations/${post.slug}/index.html`, renderArticlePage(post, expRoom, explorationsPosts));
 }
 
 // 6. ROOM 04: CASES & RESEARCH (Strict Privacy Ethics)
@@ -1884,7 +2001,7 @@ writePage(
     activeNav: 'practice',
     activeSub: 'cases',
     content: `
-      <section class="main-section">
+      <section class="main-section" data-sortable-room>
         <div class="page-header">
           <p class="eyebrow moss">Room 04 · Practice Insights &amp; Research</p>
           <h1 class="page-title">個案與研究</h1>
@@ -1913,26 +2030,33 @@ writePage(
           </div>
         </a>
 
-        <div class="filter-row">
-          <button type="button" class="filter-btn active" data-filter="all">全部內容</button>
-          <button type="button" class="filter-btn" data-filter="insight">共性洞察與見解</button>
-          <button type="button" class="filter-btn" data-filter="research">研究與工具企劃</button>
+        <div class="room-toolbar">
+          <div class="filter-row">
+            <button type="button" class="filter-btn active" data-filter="all">全部內容</button>
+            <button type="button" class="filter-btn" data-filter="insight">共性洞察與見解</button>
+            <button type="button" class="filter-btn" data-filter="research">研究與工具企劃</button>
+          </div>
+          ${casesPosts.length >= 2 ? renderSubtleSort() : ''}
         </div>
 
-        <div class="rooms-grid">
+        <div class="rooms-grid" data-sortable-list>
           ${casesPosts
             .map(
               (p) => `
-            <a href="${p.url}" class="gallery-card case-item" data-cat="${escapeHtml(p.category || 'insight')}">
+            <a href="${p.url}" class="gallery-card case-item" data-cat="${escapeHtml(p.category || 'insight')}" data-post-slug="${escapeHtml(p.postKey)}" data-curated-index="${p.curatedIndex}" data-sort-date="${p.sortDate}">
               <div>
                 <div class="card-meta${p.category === 'insight' ? ' moss' : ''}">
                   <span>${escapeHtml(p.tag || '')}</span>
                   <span>${escapeHtml(p.subtag || '')}</span>
                 </div>
                 <h2 class="card-title">${escapeHtml(p.title)}</h2>
+                ${p.subtitle ? `<p class="card-subtitle-sm">${escapeHtml(p.subtitle)}</p>` : ''}
                 <p class="card-desc">${escapeHtml(p.excerpt || '')}</p>
               </div>
-              <div class="card-action" style="color: var(--tea);">閱讀全文 →</div>
+              <div class="card-action" style="color: var(--tea); display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                <span>閱讀全文 →</span>
+                <span class="read-dot">已讀</span>
+              </div>
             </a>`
             )
             .join('\n')}
@@ -1952,7 +2076,7 @@ writePage(
   })
 );
 for (const post of casesPosts) {
-  writePage(`cases/${post.slug}/index.html`, renderArticlePage(post, casesRoom));
+  writePage(`cases/${post.slug}/index.html`, renderArticlePage(post, casesRoom, casesPosts));
 }
 
 // 7. SESSIONS PAGE
